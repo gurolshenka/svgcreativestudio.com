@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SVG Creative Studio | Independent Mobile Games</title>
+  <meta name="description" content="SVG Creative Studio is an independent mobile game studio based in the Netherlands, crafting offline-friendly logic puzzles and story-driven games." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://svgcreativestudio.com/" />
+  <meta property="og:title" content="SVG Creative Studio" />
+  <meta property="og:description" content="Independent mobile game studio based in the Netherlands. Makers of Açık Dosya: Polisiye Sudoku." />
+  <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
+  <meta name="theme-color" content="#15121B" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #15121B;
+      --surface: #1F1A28;
+      --paper: #FCF7EB;
+      --ink: #1B1826;
+      --muted: #B6AEC6;
+      --gold: #F4C44E;
+      --burgundy: #310C18;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(244, 196, 78, 0.11), transparent 70%),
+        var(--bg);
+      color: #F5F1EA;
+      line-height: 1.55;
+      padding: 28px 18px 48px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 2px solid var(--gold);
+      background: #1B1525;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--paper);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      padding: 48px 0 34px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+      color: #FFFDF7;
+      max-width: 620px;
+    }
+    .lead {
+      margin-top: 14px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .game-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid #0E0B14;
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35), 4px 6px 0 rgba(244, 196, 78, 0.22);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .game-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(49, 12, 24, 0.28);
+      display: block;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--burgundy);
+      color: #FFE082;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge.soft {
+      background: #EFE4CD;
+      color: var(--burgundy);
+    }
+    .game-card h2 {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .game-desc {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: #463F56;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      border-bottom-width: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      background: var(--burgundy);
+      color: #FFFDF7;
+    }
+    .btn.gold {
+      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
+      color: var(--ink);
+    }
+    .btn.ghost {
+      background: #FFFDF7;
+      color: var(--ink);
+    }
+    .next-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .next-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFDF7;
+    }
+    .next-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .next-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 196, 78, 0.35);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: #E7DFD2;
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 560px) {
+      .game-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .next-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links { gap: 12px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <span class="mark">SVG</span>
+        <span>
+          <span class="brand-name">SVG Creative Studio</span><br />
+          <span class="brand-sub">Netherlands · Mobile Games</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games">Games</a>
+        <a href="/acikdosya/privacy/">Privacy</a>
+        <a href="mailto:opencase.support@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Thoughtful puzzle games built for phones and tablets.</h1>
+      <p class="lead">
+        SVG Creative Studio designs story-driven logic games with clean typography, offline play, and fair monetization.
+      </p>
+    </section>
+
+    <section id="games">
+      <div class="section-label">Live Games</div>
+      <article class="game-card">
+        <img class="game-icon" src="/acikdosya/icon.png" alt="Açık Dosya: Polisiye Sudoku" width="92" height="92" />
+        <div>
+          <div class="status-row">
+            <span class="badge">Live on iOS &amp; Android</span>
+            <span class="badge soft">Turkish · Offline</span>
+          </div>
+          <h2>Açık Dosya: Polisiye Sudoku</h2>
+          <p class="game-desc">
+            A Turkish murder-mystery Sudoku game hosted by Nazan Kor. Solve 200 Season 1 cases solo, split clues across two phones in Co-op, or put your own friends into a Party Mode case. No login required.
+          </p>
+          <div class="actions">
+            <a class="btn gold" href="https://apps.apple.com/app/id6812062803?pt=129265378&ct=studio_site&mt=8">App Store</a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.nazankor.acikdosya&referrer=utm_source%3Dstudio_site%26utm_medium%3Dweb%26utm_campaign%3Dportfolio">Google Play</a>
+            <a class="btn ghost" href="/acikdosya/">Game Page</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="next-card">
+        <div>
+          <h3>Next Title in Development</h3>
+          <p>More handcrafted mobile puzzle games are currently on the desk.</p>
+        </div>
+        <span class="next-tag">Coming Soon</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 SVG Creative Studio · Netherlands</div>
+      <div>
+        <a href="/acikdosya/privacy/">Privacy Policy</a> ·
+        <a href="/acikdosya/terms.html">Terms</a> ·
+        <a href="mailto:opencase.support@gmail.com">opencase.support@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

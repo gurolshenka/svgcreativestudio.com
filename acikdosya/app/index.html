@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Açık Dosya: Polisiye Sudoku | İndir (iOS &amp; Android)</title>
+  <meta name="description" content="Açık Dosya: Polisiye Sudoku. 200 vakalık internetsiz Türkçe mantık bulmacası, 2 telefon Co-op ve Parti Modu. Ücretsiz indir!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://svgcreativestudio.com/acikdosya/app/" />
+  <meta property="og:title" content="Açık Dosya: Polisiye Sudoku | Ücretsiz İndir" />
+  <meta property="og:description" content="İfadeleri oku, çelişkiyi yakala, katili bul! 200 vaka, internetsiz, 2 telefon Co-op ve Parti Modu." />
+  <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../icon.png" />
+  <meta name="theme-color" content="#310C18" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 95% 55% at 50% 0%, rgba(244, 196, 78, 0.16), transparent 68%),
+        linear-gradient(180deg, #4A1124 0%, #310C18 52%, #1D060E 100%);
+      color: #1B1826;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #FCF7EB;
+      border: 2.5px solid #1B1826;
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 4px 6px 0 #1B1826;
+      padding: 24px 18px 20px;
+      text-align: center;
+    }
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      border: 2.5px solid #F4C44E;
+      box-shadow: 0 8px 20px rgba(49, 12, 24, 0.35);
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #310C18;
+      color: #FFE082;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #E85245; }
+    h1 { font-size: 23px; font-weight: 900; line-height: 1.15; color: #1B1826; }
+    .sub { font-size: 13.5px; line-height: 1.45; color: #4E495E; font-weight: 600; margin-top: 8px; }
+    .status {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #9E1B32;
+      min-height: 18px;
+    }
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #310C18;
+      color: #FFFDF7;
+      border: 2px solid #1B1826;
+      border-bottom-width: 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.25;
+    }
+    .store-btn.primary {
+      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
+      color: #1B1826;
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #6C667D;
+      font-weight: 600;
+    }
+    .hint a { color: #310C18; font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="app-icon" src="../icon.png" alt="Açık Dosya: Polisiye Sudoku" width="84" height="84" />
+    <div class="pill"><span class="dot"></span><span>TÜRKÇE POLİSİYE SUDOKU</span></div>
+    <h1>Açık Dosya: Polisiye Sudoku</h1>
+    <p class="sub">200 benzersiz vaka, 2 telefon Co-op ve Parti Modu. Tamamen internetsiz ve ücretsiz.</p>
+    <p class="status" id="statusTxt">Cihazına uygun mağaza açılıyor...</p>
+
+    <div class="store-row">
+      <a class="store-btn" id="btnIos" href="https://apps.apple.com/app/id6812062803">App Store<br />(iPhone &amp; iPad)</a>
+      <a class="store-btn" id="btnAndroid" href="https://play.google.com/store/apps/details?id=com.nazankor.acikdosya">Google Play<br />(Android)</a>
+    </div>
+
+    <p class="hint">
+      <a href="../">Ana Sayfa</a> ·
+      <a href="/acikdosya/privacy/" target="_blank" rel="noopener">Gizlilik</a> ·
+      <a href="/acikdosya/terms.html" target="_blank" rel="noopener">Koşullar</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var APPLE_ID = '6812062803';
+      var APPLE_PT = '129265378';
+      var PLAY_PKG = 'com.nazankor.acikdosya';
+
+      var q = new URLSearchParams(window.location.search);
+      var ua = navigator.userAgent || '';
+      var isBot = /bot|crawl|spider|slurp|preview|facebookexternalhit|WhatsApp|Twitterbot|LinkedInBot|thirdLandingPageFeInfra/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      var clean = function (s) {
+        return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+      };
+
+      var clickSrc = q.get('ttclid') ? 'tiktok' : q.get('fbclid') ? 'facebook' : q.get('gclid') ? 'google' : '';
+      var inAppSrc = /Instagram/i.test(ua) ? 'instagram'
+        : /BytedanceWebview|musical_ly|TikTok/i.test(ua) ? 'tiktok'
+        : /FBAN|FBAV/i.test(ua) ? 'facebook'
+        : /Pinterest/i.test(ua) ? 'pinterest'
+        : /YouTube/i.test(ua) ? 'youtube' : '';
+      var refSrc = '';
+      try {
+        var host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+        if (host && host !== window.location.hostname.replace(/^www\./, '')) refSrc = clean(host.split('.')[0]);
+      } catch (e) {}
+
+      var source = clean(q.get('src') || q.get('utm_source') || clickSrc || inAppSrc || refSrc) || 'bio';
+      var medium = clean(q.get('utm_medium')) || (clickSrc ? 'paid' : 'social');
+      var campaign = clean(q.get('ct') || q.get('utm_campaign')) || 'app_link';
+      var ct = (source + '_' + campaign).slice(0, 40);
+
+      var iosUrl = 'https://apps.apple.com/app/id' + APPLE_ID
+        + '?pt=' + encodeURIComponent(APPLE_PT)
+        + '&ct=' + encodeURIComponent(ct)
+        + '&mt=8';
+
+      var playRef = 'utm_source=' + source + '&utm_medium=' + medium + '&utm_campaign=' + campaign;
+      var androidUrl = 'https://play.google.com/store/apps/details?id=' + PLAY_PKG
+        + '&referrer=' + encodeURIComponent(playRef);
+
+      var btnIos = document.getElementById('btnIos');
+      var btnAndroid = document.getElementById('btnAndroid');
+      var statusTxt = document.getElementById('statusTxt');
+
+      btnIos.href = iosUrl;
+      btnAndroid.href = androidUrl;
+
+      if (isIOS) {
+        btnIos.classList.add('primary');
+        statusTxt.textContent = 'App Store açılıyor...';
+        if (!isBot) window.location.replace(iosUrl);
+      } else if (isAndroid) {
+        btnAndroid.classList.add('primary');
+        statusTxt.textContent = 'Google Play açılıyor...';
+        if (!isBot) window.location.replace(androidUrl);
+      } else {
+        statusTxt.textContent = 'Cihazına uygun mağazayı seç:';
+      }
+    })();
+  </script>
+</body>
+</html>
