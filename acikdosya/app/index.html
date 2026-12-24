@@ -144,20 +144,23 @@
         return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
       };
 
-      var clickSrc = q.get('ttclid') ? 'tiktok' : q.get('fbclid') ? 'facebook' : q.get('gclid') ? 'google' : '';
+      var paidClickSrc = q.get('ttclid') ? 'tiktok' : q.get('gclid') ? 'google' : '';
       var inAppSrc = /Instagram/i.test(ua) ? 'instagram'
         : /BytedanceWebview|musical_ly|TikTok/i.test(ua) ? 'tiktok'
         : /FBAN|FBAV/i.test(ua) ? 'facebook'
         : /Pinterest/i.test(ua) ? 'pinterest'
         : /YouTube/i.test(ua) ? 'youtube' : '';
+      var fbClickSrc = q.get('fbclid') ? 'facebook' : '';
       var refSrc = '';
       try {
         var host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
         if (host && host !== window.location.hostname.replace(/^www\./, '')) refSrc = clean(host.split('.')[0]);
       } catch (e) {}
 
-      var source = clean(q.get('src') || q.get('utm_source') || clickSrc || inAppSrc || refSrc) || 'bio';
-      var medium = clean(q.get('utm_medium')) || (clickSrc ? 'paid' : 'social');
+      // Prefer in-app browser detection over fbclid (IG/FB attach fbclid on organic links too),
+      // and reserve automatic medium=paid for gclid/ttclid unless utm_medium is passed explicitly.
+      var source = clean(q.get('src') || q.get('utm_source') || paidClickSrc || inAppSrc || fbClickSrc || refSrc) || 'bio';
+      var medium = clean(q.get('utm_medium')) || (paidClickSrc ? 'paid' : 'social');
       var campaign = clean(q.get('ct') || q.get('utm_campaign')) || 'app_link';
       var ct = (source + '_' + campaign).slice(0, 40);
 
