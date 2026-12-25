@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nazankor.acikdosya",
+      "sha256_cert_fingerprints": [
+        "23:26:1A:44:49:4D:89:F5:54:BF:BE:33:B1:D7:5D:6F:BD:20:F1:05:D2:B6:0B:96:C8:F7:3D:75:BE:41:29:7B",
+        "6A:C3:04:E5:AD:D2:BC:9A:3F:FC:7A:81:7B:C9:75:E4:CF:ED:9E:26:FC:CD:A8:C7:1C:E8:AB:37:7E:0B:E0:BF",
+        "83:D8:48:DF:53:2F:58:31:EF:33:99:D6:E1:26:B2:ED:10:9C:3F:BD:AF:FE:58:1C:F1:25:1F:F0:16:FA:B0:DD"
+      ]
+    }
+  }
+]
