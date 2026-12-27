@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Polisiye Sudoku Mini Vaka Oyna | Açık Dosya: Polisiye Sudoku</title>
-  <meta name="description" content="Gerçek 4x4 Polisiye Sudoku tahtasını tarayıcıda ücretsiz dene! İfadeleri oku, satır ve sütun kurallarıyla şüphelileri yerleştir, katili yakala." />
+  <meta name="description" content="Gerçek 4x4 Polisiye Sudoku tahtasını tarayıcıda ücretsiz dene! İfadeleri oku, otomatik çarpı yardımıyla şüphelileri yerleştir, katili yakala." />
   <link rel="canonical" href="https://svgcreativestudio.com/acikdosya/oyna/" />
   <meta property="og:title" content="Katili yakalayabilir misin? Gerçek Mini Vaka | Açık Dosya" />
   <meta property="og:description" content="4x4 Polisiye Sudoku tahtasında ifadeleri çöz, maktulle aynı odada kalan katili bul. Kurulum yok!" />
@@ -33,9 +33,6 @@
       --wall: #1B1622;
       --cream: #FCF7EB;
       --gold: #F4C44E;
-      --gold-hi: #FFF2BE;
-      --red: #C82843;
-      --red-bright: #E11D48;
       --green: #16A34A;
       --glass: rgba(255, 255, 255, 0.12);
       --glass-b: rgba(255, 255, 255, 0.22);
@@ -66,7 +63,7 @@
       gap: 9px;
     }
 
-    /* Top Header (matches real game chrome) */
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -131,21 +128,41 @@
       color: #FFF6DC;
       flex-shrink: 0;
     }
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #EF4444;
+    .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; }
+
+    /* Rule & Auto-X toggle strip */
+    .rule-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
     }
     .rule-strip {
-      text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      color: rgba(255, 244, 214, 0.88);
-      letter-spacing: 0.1px;
+      color: rgba(255, 244, 214, 0.9);
+      line-height: 1.25;
+    }
+    .autox-btn {
+      background: rgba(244,196,78,0.22);
+      color: #FFE082;
+      border: 1.5px solid rgba(244,196,78,0.55);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .autox-btn.off {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.65);
+      border-color: rgba(255,255,255,0.22);
     }
 
-    /* Board Wrapper with K/G/B/D Compass Markers */
+    /* Board Stage */
     .board-stage {
       position: relative;
       padding: 15px 15px 16px;
@@ -184,7 +201,6 @@
       overflow: hidden;
     }
 
-    /* Room Tag Pills sitting on Outer Walls */
     .room-tab {
       position: absolute;
       z-index: 18;
@@ -199,16 +215,18 @@
       pointer-events: none;
       white-space: nowrap;
       line-height: 1.25;
+      transition: background-color 0.16s ease;
     }
-    .room-tab.hl {
-      background: #FFE082;
-    }
+    .room-tab.hl { background: #FFE082; }
 
-    /* Individual Square Tile */
+    /* Square Tiles */
     .tile {
       position: relative;
-      border: none;
       padding: 0;
+      border-top: 1px solid rgba(27,22,34,0.14);
+      border-right: 1px solid rgba(27,22,34,0.14);
+      border-bottom: 1px solid rgba(27,22,34,0.14);
+      border-left: 1px solid rgba(27,22,34,0.14);
       background: #F4EEE5;
       cursor: pointer;
       display: flex;
@@ -220,8 +238,11 @@
       transition: filter 0.12s ease;
     }
     .tile:active { filter: brightness(0.95); }
+    .tile.wt { border-top: 3.5px solid var(--wall); }
+    .tile.wr { border-right: 3.5px solid var(--wall); }
+    .tile.wb { border-bottom: 3.5px solid var(--wall); }
+    .tile.wl { border-left: 3.5px solid var(--wall); }
 
-    /* Authentic Room Floor Patterns (matching real game screenshots) */
     .room-hazine {
       background-color: #EDE4F6;
       background-image:
@@ -253,19 +274,6 @@
       background-size: 22px 22px;
     }
 
-    /* Inner tile borders (thin) + Room walls (thick dark) */
-    .tile {
-      border-top: 1px solid rgba(27,22,34,0.14);
-      border-right: 1px solid rgba(27,22,34,0.14);
-      border-bottom: 1px solid rgba(27,22,34,0.14);
-      border-left: 1px solid rgba(27,22,34,0.14);
-    }
-    .tile.wt { border-top: 3.5px solid var(--wall); }
-    .tile.wr { border-right: 3.5px solid var(--wall); }
-    .tile.wb { border-bottom: 3.5px solid var(--wall); }
-    .tile.wl { border-left: 3.5px solid var(--wall); }
-
-    /* White doorway gaps on wall edges */
     .door {
       position: absolute;
       background: #FFFDF7;
@@ -275,12 +283,9 @@
     }
     .door.v { width: 5px; height: 22px; top: 50%; transform: translateY(-50%); }
     .door.v.r { right: -4.5px; }
-    .door.v.l { left: -4.5px; }
     .door.h { height: 5px; width: 22px; left: 50%; transform: translateX(-50%); }
     .door.h.b { bottom: -4.5px; }
-    .door.h.t { top: -4.5px; }
 
-    /* Props inside tiles */
     .prop-img {
       position: absolute;
       width: 68%;
@@ -292,18 +297,10 @@
       transition: opacity 0.16s ease, transform 0.16s ease;
     }
     .prop-img.rug { width: 82%; height: 82%; }
-    .prop-img.under { opacity: 0.34; transform: scale(0.84); }
-    .prop-img.crossed { opacity: 0.32; transform: scale(0.88); }
+    .prop-img.under { opacity: 0.30; transform: scale(0.84); }
+    .prop-img.crossed { opacity: 0.36; transform: scale(0.88); }
 
-    /* Subtle Sudoku guide crosshair */
-    .tile.guide::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(244, 196, 78, 0.16);
-      pointer-events: none;
-      z-index: 1;
-    }
+    /* Highlight Layers (NO re-mounting!) */
     .tile.hint-glow::after {
       content: '';
       position: absolute;
@@ -338,26 +335,34 @@
       pointer-events: none;
     }
 
-    /* Cross (X) mark */
+    /* Cross (X) Layer — crisp SVG so every platform renders identical clean X! */
     .x-mark {
-      position: relative;
-      z-index: 9;
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1;
-      color: #B91C1C;
-      text-shadow: 0 0 8px rgba(255,255,255,0.95), 0 0 3px rgba(255,255,255,0.95);
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
       pointer-events: none;
     }
+    .x-mark svg {
+      width: 38%;
+      height: 38%;
+      filter: drop-shadow(0 0 3px rgba(255,255,255,0.92));
+    }
+    .tile.has-auto-x .x-mark { display: flex; color: rgba(136, 19, 55, 0.56); }
+    .tile.has-manual-x .x-mark { display: flex; color: #B91C1C; }
+    .tile.has-manual-x .x-mark svg { width: 44%; height: 44%; }
+    .tile.has-token .x-mark { display: none; }
 
-    /* Corner Pencil Notes */
+    /* Notes Layer */
     .notes {
       position: absolute;
       top: 4px;
       left: 5px;
       display: flex;
       gap: 3px;
-      z-index: 5;
+      z-index: 6;
       pointer-events: none;
     }
     .note-chip {
@@ -369,10 +374,10 @@
       line-height: 1.35;
     }
 
-    /* Placed Character Token on Tile */
+    /* Placed Character Token — animated ONLY on explicit placement (.just-placed)! */
     .token {
       position: relative;
-      z-index: 8;
+      z-index: 9;
       width: 68%;
       height: 68%;
       border-radius: 50%;
@@ -383,9 +388,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    .token.just-placed {
       animation: popIn 0.16s cubic-bezier(.2,1.4,.4,1);
     }
-    .token.locked { cursor: default; }
     .token.killer {
       background: #DC2626 !important;
       box-shadow: 0 0 0 4px rgba(220,38,38,0.45), 0 8px 18px rgba(0,0,0,0.45);
@@ -398,6 +404,7 @@
       object-fit: cover;
       border: 1.5px solid #FFF;
       display: block;
+      pointer-events: none;
     }
     .token-tag {
       position: absolute;
@@ -414,6 +421,7 @@
       white-space: nowrap;
       line-height: 1.25;
       letter-spacing: 0.3px;
+      pointer-events: none;
     }
     .token-tag.victim {
       background: #DC2626;
@@ -429,7 +437,7 @@
       transform: translateX(-50%) rotate(-5deg);
     }
     @keyframes popIn {
-      0% { transform: scale(0.62); opacity: 0.4; }
+      0% { transform: scale(0.65); opacity: 0.5; }
       100% { transform: scale(1); opacity: 1; }
     }
     .shake { animation: shake 0.32s ease; }
@@ -439,7 +447,7 @@
       75% { transform: translateX(5px); }
     }
 
-    /* Toolbar (exact 5-button real game strip) */
+    /* Toolbar */
     .toolbar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -460,7 +468,6 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease;
     }
     .tool-btn:active { transform: scale(0.95); }
     .tool-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
@@ -488,7 +495,7 @@
       padding: 0 4px;
     }
 
-    /* Suspect Roster Row */
+    /* Roster Row — persistent DOM nodes, zero popping! */
     .roster {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -507,14 +514,13 @@
       gap: 3px;
       color: #FFF6E0;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
     .suspect-card.active {
       background: #FFFDF7;
       color: var(--ink);
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(244,196,78,0.42), 0 6px 14px rgba(0,0,0,0.28);
-      transform: translateY(-2px);
     }
     .suspect-card.placed .av-ring::after {
       content: '✓';
@@ -557,6 +563,7 @@
       object-fit: cover;
       border: 2px solid #FFF;
       display: block;
+      pointer-events: none;
     }
     .victim-pill {
       position: absolute;
@@ -572,10 +579,11 @@
       border: 1.5px solid #FFF;
       letter-spacing: 0.4px;
       z-index: 4;
+      pointer-events: none;
     }
     .s-name { font-size: 11.5px; font-weight: 900; line-height: 1; }
 
-    /* Cream Speech-Bubble Clue Box */
+    /* Clue Box */
     .clue-box {
       background: var(--cream);
       color: var(--ink);
@@ -589,12 +597,7 @@
       justify-content: center;
       gap: 4px;
     }
-    .clue-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .clue-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .clue-who { font-size: 13px; font-weight: 900; color: var(--ink); }
     .clue-role { font-size: 11px; font-weight: 700; color: #675F74; }
     .clue-badge {
@@ -633,7 +636,7 @@
       border-color: #FCD34D;
     }
 
-    /* Check Button (real game bottom CTA) */
+    /* Check Button */
     .check-btn {
       width: 100%;
       padding: 13px 16px;
@@ -648,7 +651,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .check-btn.ready {
       background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
@@ -672,7 +675,7 @@
       text-align: center;
       gap: 9px;
     }
-    .win-card.show { display: flex; animation: popIn 0.22s ease; }
+    .win-card.show { display: flex; }
     .rank-pill {
       background: #15803D;
       color: #FFF;
@@ -710,12 +713,7 @@
       border: 2px solid var(--ink);
       box-shadow: 0 4px 0 #1B1826;
     }
-    .win-actions {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .win-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-sec {
       background: #FFF;
       color: var(--ink);
@@ -727,7 +725,6 @@
       cursor: pointer;
     }
 
-    /* Compact SEO Footer */
     .seo-foot {
       margin-top: 14px;
       padding: 12px 14px;
@@ -739,11 +736,7 @@
       text-align: center;
       line-height: 1.55;
     }
-    .seo-foot a {
-      color: #FFE082;
-      text-decoration: none;
-      font-weight: 800;
-    }
+    .seo-foot a { color: #FFE082; text-decoration: none; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -755,12 +748,15 @@
         <span class="case-pill">4×4</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <div class="timer-pill" id="timerPill"><span class="rec-dot"></span><span id="timerTxt">00:00</span></div>
+        <div class="timer-pill"><span class="rec-dot"></span><span id="timerTxt">00:00</span></div>
         <button class="icon-btn" id="resetBtn" type="button" title="Sıfırla" aria-label="Sıfırla">↺</button>
       </div>
     </header>
 
-    <div class="rule-strip">Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b></div>
+    <div class="rule-bar">
+      <span class="rule-strip">Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b></span>
+      <button class="autox-btn" id="autoXBtn" type="button" aria-pressed="true">Oto-× Açık</button>
+    </div>
 
     <section class="board-stage" aria-label="4x4 Polisiye Sudoku Tahtası">
       <span class="compass n">K</span>
@@ -773,7 +769,6 @@
         <div class="room-tab" id="tab-sergi"  style="right:9%; top:-11px;">Sergi Koridoru</div>
         <div class="room-tab" id="tab-avlu"   style="left:16%; bottom:-11px;">İç Avlu</div>
         <div class="room-tab" id="tab-giris"  style="right:14%; bottom:-11px;">Giriş Holü</div>
-
         <div class="grid" id="grid"></div>
       </div>
     </section>
@@ -822,11 +817,11 @@
     <section class="win-card" id="winCard">
       <div class="rank-pill">DEDEKTİF · VAKA ÇÖZÜLDÜ</div>
       <div class="win-title" id="winTitle">Katil Kerem yakalandı!</div>
-      <div class="win-sub" id="winSub">Hazine Odası'nda Deniz'le aynı odada yalnız kalan kişi Kerem'di.</div>
+      <div class="win-sub">Hazine Odası’nda Deniz Kaya ile aynı odada yalnız kalan kişi Kerem Demir’di.</div>
       <div class="cta-panel">
         <b>Oyunda 200+ Farklı Vaka Var!</b>
         <span>6×6 &amp; 7×7 haritalar · Yalancı tanıklar · 2 Kişilik Co-op · İnternetsiz</span>
-        <a class="btn-store" id="storeBtn" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz İndir (iOS &amp; Android)</a>
+        <a class="btn-store" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz İndir (iOS &amp; Android)</a>
       </div>
       <div class="win-actions">
         <button class="btn-sec" id="shareBtn" type="button">Arkadaşına gönder</button>
@@ -843,36 +838,36 @@
   </main>
 
   <script>
+    // Authentic in-world witness statements matching real Açık Dosya: Polisiye Sudoku tone
     const CHARS = {
       deniz: {
         id: 'deniz', name: 'Deniz', full: 'Deniz Kaya', initial: 'D',
         role: 'K · Küratör', ring: '#DC2626', img: './assets/c14.png',
         locked: true, badge: 'MAKTUL',
-        quote: '“<mark>Hazine Odası’nda</mark> öldürüldüm. Benim olduğum <mark>satır ve sütunda</mark> başka kimse olamaz.”',
+        quote: '“O sırada <mark>Hazine Odası’ndaydım</mark>. <mark>Taç vitrininin</mark> hemen doğusundaydım.”',
       },
       elif: {
         id: 'elif', name: 'Elif', full: 'Elif Yılmaz', initial: 'E',
         role: 'K · İç Mimar', ring: '#EC4899', img: './assets/c15.png',
         locked: false, answer: '3,2', badge: 'Sorgu (1)',
-        quote: '“<mark>Kırmızı koltukta</mark> oturan tek kişi bendim.”',
+        quote: '“<mark>Kırmızı koltukta</mark> oturan tek kişi bendim. <mark>Vestiyer</mark> hemen doğudaydı.”',
       },
       selda: {
         id: 'selda', name: 'Selda', full: 'Selda Arslan', initial: 'S',
         role: 'K · Avukat', ring: '#2563EB', img: './assets/c27.png',
         locked: false, answer: '2,3', badge: 'Sorgu (2)',
-        quote: '“<mark>Kırmızı kilimin</mark> üzerindeydim. <mark>Deniz’le aynı satırda</mark> olamam.”',
+        quote: '“<mark>Kırmızı kilimin</mark> üzerinde duran tek kişi bendim. Elif Yılmaz benden <mark>güneybatıdaydı</mark>.”',
       },
       kerem: {
         id: 'kerem', name: 'Kerem', full: 'Kerem Demir', initial: 'K',
         role: 'E · Yazar', ring: '#D97706', img: './assets/c25.png',
         locked: false, answer: '1,0', badge: 'Sorgu (3)',
-        quote: '“Elif ve Selda yerleşince geriye <mark>tek bir satır ve tek bir sütun</mark> kalıyor.”',
+        quote: '“Bir <mark>paravanın hemen batısındaydım</mark>. <mark>Taş çeşme</mark> ise tam güneyimdeydi.”',
       },
     };
     const SUSPECT_ORDER = ['elif', 'selda', 'kerem'];
     const ROSTER_ORDER = ['deniz', 'elif', 'selda', 'kerem'];
 
-    // Exact 4 connected rooms on a 4x4 grid (row 0..3, col 0..3)
     const ROOM_MAP = {
       '0,0': 'hazine', '0,1': 'hazine', '1,0': 'hazine',
       '0,2': 'sergi',  '0,3': 'sergi',  '1,1': 'sergi', '1,2': 'sergi', '1,3': 'sergi',
@@ -880,20 +875,18 @@
       '2,2': 'giris',  '2,3': 'giris',  '3,2': 'giris', '3,3': 'giris',
     };
 
-    // Real game furniture sprites placed on square tiles
     const PROPS = {
       '0,0': { src: './assets/crown.png',    alt: 'Taç vitrini' },
       '0,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
       '1,1': { src: './assets/screen.png',   alt: 'Paravan' },
       '1,3': { src: './assets/rope.png',     alt: 'Kırmızı şerit' },
-      '2,0': { src: './assets/fountain.png', alt: 'Çeşme' },
+      '2,0': { src: './assets/fountain.png', alt: 'Taş çeşme' },
       '2,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
       '3,0': { src: './assets/plant.png',    alt: 'Saksı bitkisi' },
       '3,2': { src: './assets/armchair.png', alt: 'Kırmızı koltuk' },
       '3,3': { src: './assets/coatrack.png', alt: 'Vestiyer' },
     };
 
-    // White doorways on room walls
     const DOORS = {
       '0,1': [{ side: 'r', dir: 'v' }],
       '1,0': [{ side: 'b', dir: 'h' }],
@@ -901,19 +894,31 @@
       '2,1': [{ side: 'r', dir: 'v' }],
     };
 
-    let state = {
-      tool: 'place',
-      selected: 'elif',
-      placed: { '0,1': 'deniz' }, // Victim Deniz pre-locked in Hazine Odası
-      crosses: new Set(),
-      notes: {}, // key -> Set of initials
-      hintsLeft: 2,
-      hintTile: null,
-      solved: false,
-      startTs: null,
-      elapsedSec: 0,
-      timerId: null,
-    };
+    let state = freshState();
+    function freshState() {
+      return {
+        tool: 'place',
+        selected: 'elif',
+        autoX: true,
+        placed: { '0,1': 'deniz' },
+        manualCrosses: new Set(),
+        notes: {},
+        hintsLeft: 2,
+        hintTile: null,
+        solved: false,
+        startTs: null,
+        elapsedSec: 0,
+        timerId: null,
+      };
+    }
+
+    // Persistent DOM caches (eliminates flickering & MAKTUL re-popping!)
+    const tileEls = {};
+    const propEls = {};
+    const noteEls = {};
+    const tokenEls = {}; // charId -> persistent token node
+    const tokenLoc = {}; // charId -> current tile key
+    const cardEls = {};
 
     const gridEl = document.getElementById('grid');
     const rosterEl = document.getElementById('roster');
@@ -924,74 +929,40 @@
     const clueQuote = document.getElementById('clueQuote');
     const feedbackEl = document.getElementById('feedback');
     const checkBtn = document.getElementById('checkBtn');
+    const autoXBtn = document.getElementById('autoXBtn');
     const hintBtn = document.getElementById('hintBtn');
     const hintCount = document.getElementById('hintCount');
     const timerTxt = document.getElementById('timerTxt');
     const winCard = document.getElementById('winCard');
     const boardFrame = document.getElementById('boardFrame');
 
-    function startTimer() {
-      if (state.timerId || state.solved) return;
-      state.startTs = Date.now();
-      state.timerId = setInterval(() => {
-        state.elapsedSec = Math.floor((Date.now() - state.startTs) / 1000);
-        const m = String(Math.floor(state.elapsedSec / 60)).padStart(2, '0');
-        const s = String(state.elapsedSec % 60).padStart(2, '0');
-        timerTxt.textContent = `${m}:${s}`;
-      }, 250);
-    }
+    function buildTokenEl(charId) {
+      const ch = CHARS[charId];
+      const tk = document.createElement('div');
+      tk.className = 'token';
+      tk.dataset.char = charId;
+      tk.style.setProperty('--ring', ch.ring);
 
-    function stopTimer() {
-      if (state.timerId) {
-        clearInterval(state.timerId);
-        state.timerId = null;
+      const av = document.createElement('img');
+      av.src = ch.img;
+      av.alt = ch.name;
+      tk.appendChild(av);
+
+      if (ch.locked) {
+        const vt = document.createElement('span');
+        vt.className = 'token-tag victim';
+        vt.textContent = 'MAKTUL';
+        tk.appendChild(vt);
       }
+      const nm = document.createElement('span');
+      nm.className = 'token-tag name-tag';
+      nm.textContent = ch.name;
+      tk.appendChild(nm);
+      return tk;
     }
 
-    function showFeedback(msg, isInfo = false) {
-      if (!msg) {
-        feedbackEl.className = 'feedback';
-        feedbackEl.textContent = '';
-        return;
-      }
-      feedbackEl.textContent = msg;
-      feedbackEl.className = 'feedback show' + (isInfo ? ' info' : '');
-    }
-
-    function findCharTile(charId) {
-      for (const [k, v] of Object.entries(state.placed)) {
-        if (v === charId) return k;
-      }
-      return null;
-    }
-
-    function getConflicts() {
-      const bad = new Set();
-      const entries = Object.entries(state.placed);
-      for (let i = 0; i < entries.length; i++) {
-        const [k1] = entries[i];
-        const [r1, c1] = k1.split(',').map(Number);
-        for (let j = i + 1; j < entries.length; j++) {
-          const [k2] = entries[j];
-          const [r2, c2] = k2.split(',').map(Number);
-          if (r1 === r2 || c1 === c2) {
-            bad.add(k1);
-            bad.add(k2);
-          }
-        }
-      }
-      return bad;
-    }
-
-    function renderBoard() {
+    function initDOM() {
       gridEl.innerHTML = '';
-      const conflicts = getConflicts();
-      const selPos = findCharTile(state.selected);
-      const selR = selPos ? Number(selPos.split(',')[0]) : -1;
-      const selC = selPos ? Number(selPos.split(',')[1]) : -1;
-
-      document.getElementById('tab-hazine').classList.toggle('hl', state.solved || state.selected === 'deniz');
-
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
           const key = `${r},${c}`;
@@ -1001,20 +972,11 @@
           btn.className = `tile room-${room}`;
           btn.dataset.key = key;
           btn.setAttribute('aria-label', `${room} ${r + 1}. satır ${c + 1}. sütun`);
-
-          // Room walls
           if (r === 0 || ROOM_MAP[`${r - 1},${c}`] !== room) btn.classList.add('wt');
           if (c === 3 || ROOM_MAP[`${r},${c + 1}`] !== room) btn.classList.add('wr');
           if (r === 3 || ROOM_MAP[`${r + 1},${c}`] !== room) btn.classList.add('wb');
           if (c === 0 || ROOM_MAP[`${r},${c - 1}`] !== room) btn.classList.add('wl');
 
-          // Guides & states
-          if (selPos && (r === selR || c === selC) && !state.solved) btn.classList.add('guide');
-          if (conflicts.has(key)) btn.classList.add('conflict');
-          if (state.hintTile === key && !state.solved) btn.classList.add('hint-glow');
-          if (state.solved && room === 'hazine') btn.classList.add('win-room');
-
-          // Doors
           if (DOORS[key]) {
             DOORS[key].forEach(d => {
               const dr = document.createElement('span');
@@ -1023,86 +985,42 @@
             });
           }
 
-          const occupantId = state.placed[key];
-          const prop = PROPS[key];
-          if (prop) {
+          if (PROPS[key]) {
+            const p = PROPS[key];
             const img = document.createElement('img');
-            img.src = prop.src;
-            img.alt = prop.alt;
-            img.className = 'prop-img' + (prop.rug ? ' rug' : '') + (occupantId ? ' under' : state.crosses.has(key) ? ' crossed' : '');
+            img.src = p.src;
+            img.alt = p.alt;
+            img.className = 'prop-img' + (p.rug ? ' rug' : '');
             btn.appendChild(img);
+            propEls[key] = img;
           }
 
-          // Corner pencil notes
-          if (!occupantId && state.notes[key] && state.notes[key].size > 0 && !state.crosses.has(key)) {
-            const nWrap = document.createElement('div');
-            nWrap.className = 'notes';
-            state.notes[key].forEach(ch => {
-              const sp = document.createElement('span');
-              sp.className = 'note-chip';
-              const meta = Object.values(CHARS).find(x => x.initial === ch);
-              sp.style.background = meta ? meta.ring : '#334155';
-              sp.textContent = ch;
-              nWrap.appendChild(sp);
-            });
-            btn.appendChild(nWrap);
-          }
+          const nWrap = document.createElement('div');
+          nWrap.className = 'notes';
+          btn.appendChild(nWrap);
+          noteEls[key] = nWrap;
 
-          // Cross (X) mark
-          if (!occupantId && state.crosses.has(key)) {
-            const x = document.createElement('span');
-            x.className = 'x-mark';
-            x.textContent = '×';
-            btn.appendChild(x);
-          }
-
-          // Placed Suspect / Victim Token
-          if (occupantId) {
-            const ch = CHARS[occupantId];
-            const tk = document.createElement('div');
-            const isKiller = state.solved && occupantId === 'kerem';
-            tk.className = 'token' + (ch.locked ? ' locked' : '') + (isKiller ? ' killer' : '');
-            tk.style.setProperty('--ring', ch.ring);
-            const av = document.createElement('img');
-            av.src = ch.img;
-            av.alt = ch.name;
-            tk.appendChild(av);
-
-            if (ch.locked) {
-              const tag = document.createElement('span');
-              tag.className = 'token-tag victim';
-              tag.textContent = 'MAKTUL';
-              tk.appendChild(tag);
-            }
-            const nm = document.createElement('span');
-            nm.className = 'token-tag' + (isKiller ? ' killer-stamp' : '');
-            nm.textContent = isKiller ? 'KATİL!' : ch.name;
-            tk.appendChild(nm);
-            btn.appendChild(tk);
-          }
+          const xWrap = document.createElement('span');
+          xWrap.className = 'x-mark';
+          xWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 5 19 19"/><path d="M19 5 5 19"/></svg>';
+          btn.appendChild(xWrap);
 
           btn.addEventListener('click', () => handleTileClick(key));
           gridEl.appendChild(btn);
+          tileEls[key] = btn;
         }
       }
 
-      const placedSuspects = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
-      checkBtn.textContent = `✓ Kontrol Et (${placedSuspects}/3)`;
-      checkBtn.classList.toggle('ready', placedSuspects === 3 && !state.solved);
-      hintCount.textContent = String(state.hintsLeft);
-    }
-
-    function renderRoster() {
       rosterEl.innerHTML = '';
       ROSTER_ORDER.forEach(id => {
         const ch = CHARS[id];
+        tokenEls[id] = buildTokenEl(id);
+        tokenLoc[id] = null;
+
         const card = document.createElement('button');
         card.type = 'button';
-        const isPlaced = !ch.locked && Boolean(findCharTile(id));
-        card.className = 'suspect-card'
-          + (state.selected === id ? ' active' : '')
-          + (isPlaced ? ' placed' : '')
-          + (ch.locked ? ' victim-card' : '');
+        card.className = 'suspect-card' + (ch.locked ? ' victim-card' : '');
+        card.dataset.id = id;
         card.style.setProperty('--ring', ch.ring);
 
         if (ch.locked) {
@@ -1128,19 +1046,165 @@
           state.selected = id;
           if (state.tool !== 'place' && !ch.locked) setTool('place');
           showFeedback('');
-          render();
+          syncUI();
         });
         rosterEl.appendChild(card);
+        cardEls[id] = card;
       });
     }
 
-    function renderClue() {
+    function startTimer() {
+      if (state.timerId || state.solved) return;
+      state.startTs = Date.now();
+      state.timerId = setInterval(() => {
+        state.elapsedSec = Math.floor((Date.now() - state.startTs) / 1000);
+        const m = String(Math.floor(state.elapsedSec / 60)).padStart(2, '0');
+        const s = String(state.elapsedSec % 60).padStart(2, '0');
+        timerTxt.textContent = `${m}:${s}`;
+      }, 250);
+    }
+    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+
+    function showFeedback(msg, isInfo = false) {
+      if (!msg) { feedbackEl.className = 'feedback'; feedbackEl.textContent = ''; return; }
+      feedbackEl.textContent = msg;
+      feedbackEl.className = 'feedback show' + (isInfo ? ' info' : '');
+    }
+
+    function findCharTile(charId) {
+      for (const [k, v] of Object.entries(state.placed)) if (v === charId) return k;
+      return null;
+    }
+
+    function getConflicts() {
+      const bad = new Set();
+      const entries = Object.entries(state.placed);
+      for (let i = 0; i < entries.length; i++) {
+        const [r1, c1] = entries[i][0].split(',').map(Number);
+        for (let j = i + 1; j < entries.length; j++) {
+          const [r2, c2] = entries[j][0].split(',').map(Number);
+          if (r1 === r2 || c1 === c2) { bad.add(entries[i][0]); bad.add(entries[j][0]); }
+        }
+      }
+      return bad;
+    }
+
+    function getAutoCrossSet() {
+      const auto = new Set();
+      if (!state.autoX) return auto;
+      for (const key of Object.keys(state.placed)) {
+        const [pr, pc] = key.split(',').map(Number);
+        for (let i = 0; i < 4; i++) {
+          const rk = `${pr},${i}`;
+          const ck = `${i},${pc}`;
+          if (!state.placed[rk]) auto.add(rk);
+          if (!state.placed[ck]) auto.add(ck);
+        }
+      }
+      return auto;
+    }
+
+    function syncUI(animateCharId = null) {
+      const conflicts = getConflicts();
+      const autoCross = getAutoCrossSet();
+
+      // Move / attach tokens in place WITHOUT destroying existing DOM nodes!
+      ROSTER_ORDER.forEach(id => {
+        const targetKey = findCharTile(id);
+        const tk = tokenEls[id];
+        const prevKey = tokenLoc[id];
+
+        if (!targetKey) {
+          if (tk.parentNode) tk.parentNode.removeChild(tk);
+          tokenLoc[id] = null;
+        } else if (prevKey !== targetKey) {
+          tileEls[targetKey].appendChild(tk);
+          tokenLoc[id] = targetKey;
+          if (animateCharId === id) {
+            tk.classList.remove('just-placed');
+            void tk.offsetWidth;
+            tk.classList.add('just-placed');
+          } else {
+            tk.classList.remove('just-placed');
+          }
+        }
+
+        const isKiller = state.solved && id === 'kerem';
+        tk.classList.toggle('killer', isKiller);
+        const nmTag = tk.querySelector('.name-tag');
+        if (nmTag) {
+          nmTag.textContent = isKiller ? 'KATİL!' : CHARS[id].name;
+          nmTag.classList.toggle('killer-stamp', isKiller);
+        }
+      });
+
+      document.getElementById('tab-hazine').classList.toggle('hl', state.solved || state.selected === 'deniz');
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const key = `${r},${c}`;
+          const tile = tileEls[key];
+          const hasToken = Boolean(state.placed[key]);
+          const hasManualX = !hasToken && state.manualCrosses.has(key);
+          const hasAutoX = !hasToken && !hasManualX && autoCross.has(key);
+
+          tile.classList.toggle('has-token', hasToken);
+          tile.classList.toggle('has-manual-x', hasManualX);
+          tile.classList.toggle('has-auto-x', hasAutoX);
+          tile.classList.toggle('conflict', conflicts.has(key));
+          tile.classList.toggle('hint-glow', state.hintTile === key && !state.solved);
+          tile.classList.toggle('win-room', state.solved && ROOM_MAP[key] === 'hazine');
+
+          if (propEls[key]) {
+            propEls[key].classList.toggle('under', hasToken);
+            propEls[key].classList.toggle('crossed', !hasToken && (hasManualX || hasAutoX));
+          }
+
+          // Update notes cleanly
+          const nw = noteEls[key];
+          const noteSet = (!hasToken && !hasManualX && state.notes[key]) ? state.notes[key] : null;
+          const wanted = noteSet ? [...noteSet].sort().join('') : '';
+          if (nw.dataset.sig !== wanted) {
+            nw.dataset.sig = wanted;
+            nw.innerHTML = '';
+            if (noteSet) {
+              [...noteSet].sort().forEach(chInit => {
+                const sp = document.createElement('span');
+                sp.className = 'note-chip';
+                const meta = Object.values(CHARS).find(x => x.initial === chInit);
+                sp.style.background = meta ? meta.ring : '#334155';
+                sp.textContent = chInit;
+                nw.appendChild(sp);
+              });
+            }
+          }
+        }
+      }
+
+      // Roster states in place
+      ROSTER_ORDER.forEach(id => {
+        const ch = CHARS[id];
+        const card = cardEls[id];
+        card.classList.toggle('active', state.selected === id);
+        card.classList.toggle('placed', !ch.locked && Boolean(findCharTile(id)));
+      });
+
+      // Clue card
       const ch = CHARS[state.selected];
       clueWho.textContent = ch.full;
       clueRole.textContent = ` · ${ch.role}`;
       clueBadge.textContent = ch.badge;
       clueBadge.className = 'clue-badge' + (ch.locked ? ' v' : '');
       clueQuote.innerHTML = ch.quote;
+
+      const placedSuspects = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
+      checkBtn.textContent = `✓ Kontrol Et (${placedSuspects}/3)`;
+      checkBtn.classList.toggle('ready', placedSuspects === 3 && !state.solved);
+      hintCount.textContent = String(state.hintsLeft);
+
+      autoXBtn.textContent = state.autoX ? 'Oto-× Açık' : 'Oto-× Kapalı';
+      autoXBtn.classList.toggle('off', !state.autoX);
+      autoXBtn.setAttribute('aria-pressed', String(state.autoX));
     }
 
     function setTool(tool) {
@@ -1157,44 +1221,37 @@
       const occupant = state.placed[key];
 
       if (state.tool === 'cross') {
-        if (occupant) {
-          showFeedback('Önce karakteri kaldır (Sil veya Yerleştir).', true);
-          return;
-        }
-        if (state.crosses.has(key)) state.crosses.delete(key);
-        else state.crosses.add(key);
-        renderBoard();
+        if (occupant) { showFeedback('Bu karede karakter var. Önce kaldır.', true); return; }
+        if (state.manualCrosses.has(key)) state.manualCrosses.delete(key);
+        else state.manualCrosses.add(key);
+        syncUI();
         return;
       }
 
       if (state.tool === 'note') {
         if (occupant || CHARS[state.selected].locked) return;
-        state.crosses.delete(key);
+        state.manualCrosses.delete(key);
         if (!state.notes[key]) state.notes[key] = new Set();
         const chInit = CHARS[state.selected].initial;
         if (state.notes[key].has(chInit)) state.notes[key].delete(chInit);
         else state.notes[key].add(chInit);
-        renderBoard();
+        syncUI();
         return;
       }
 
       if (state.tool === 'erase') {
-        if (occupant && CHARS[occupant].locked) {
-          showFeedback('Maktul Deniz sabit, kaldırılamaz.', true);
-          return;
-        }
+        if (occupant && CHARS[occupant].locked) { showFeedback('Maktul Deniz sabit, kaldırılamaz.', true); return; }
         delete state.placed[key];
-        state.crosses.delete(key);
+        state.manualCrosses.delete(key);
         delete state.notes[key];
-        render();
+        syncUI();
         return;
       }
 
-      // Place tool
+      // Place mode
       if (occupant && CHARS[occupant].locked) {
         state.selected = 'deniz';
-        showFeedback('Maktul Deniz Hazine Odası’nda sabit (1. satır, 2. sütun).', true);
-        render();
+        syncUI();
         return;
       }
 
@@ -1203,63 +1260,49 @@
         const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id)) || 'elif';
         state.selected = nextFree;
         showFeedback(`${CHARS[nextFree].name} seçildi. İfadesine göre kareye dokun!`, true);
-        render();
+        syncUI();
         return;
       }
 
-      // If tapping same character tile, pick it up
+      // Picking up same character
       if (occupant === state.selected) {
         delete state.placed[key];
-        render();
+        syncUI();
         return;
       }
 
-      // Remove suspect's previous location, remove any non-locked occupant on target tile
       const oldPos = findCharTile(state.selected);
       if (oldPos) delete state.placed[oldPos];
       if (occupant && !CHARS[occupant].locked) delete state.placed[key];
 
-      state.crosses.delete(key);
+      state.manualCrosses.delete(key);
       delete state.notes[key];
-      state.placed[key] = state.selected;
+      const placedId = state.selected;
+      state.placed[key] = placedId;
       if (state.hintTile === key) state.hintTile = null;
 
-      // Conflict warning
       const conflicts = getConflicts();
       if (conflicts.has(key)) {
         showFeedback('Dikkat! Aynı satır veya sütunda iki kişi olamaz.');
       } else {
-        // Smart auto-advance to next unplaced suspect
         const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id));
         if (nextFree) state.selected = nextFree;
       }
 
-      render();
+      syncUI(placedId);
     }
 
     function useHint() {
       if (state.solved || state.hintsLeft <= 0) return;
       startTimer();
       state.hintsLeft--;
-
-      // First hint: mark Deniz's row (0) & col (1) with X so Sudoku rule clicks instantly!
-      const denizBlocked = ['0,0', '0,2', '0,3', '1,1', '2,1', '3,1'];
-      const unmarked = denizBlocked.filter(k => !state.placed[k] && !state.crosses.has(k));
-      if (unmarked.length > 0 && state.hintsLeft === 1) {
-        unmarked.forEach(k => state.crosses.add(k));
-        showFeedback('İpucu: Deniz’in satırı ve sütunu çarpılandı! Üstteki kilim elendi.', true);
-        render();
-        return;
-      }
-
-      // Highlight next unplaced or misplaced suspect's exact tile
       const targetId = SUSPECT_ORDER.find(id => findCharTile(id) !== CHARS[id].answer);
       if (targetId) {
         state.selected = targetId;
         state.hintTile = CHARS[targetId].answer;
         setTool('place');
         showFeedback(`İpucu: ${CHARS[targetId].name} için altın çerçeveli kareye dokun!`, true);
-        render();
+        syncUI();
       }
     }
 
@@ -1286,12 +1329,11 @@
         state.selected = wrong;
         if (wrong === 'elif') showFeedback('Elif’in ifadesine bak: Kırmızı koltukta oturuyordu!');
         else if (wrong === 'selda') showFeedback('Selda’nın ifadesine bak: Kırmızı kilimin üzerindeydi!');
-        else showFeedback('Satır ve sütunları tekrar kontrol et!');
-        render();
+        else showFeedback('Kerem’in ifadesine bak: Paravanın batısı ve taş çeşmenin kuzeyi!');
+        syncUI();
         return;
       }
 
-      // SOLVED!
       stopTimer();
       state.solved = true;
       state.hintTile = null;
@@ -1300,51 +1342,31 @@
       clueBox.style.display = 'none';
       checkBtn.style.display = 'none';
       document.getElementById('winTitle').textContent = `${sec} saniyede yakalandı: Katil Kerem!`;
-      document.getElementById('winSub').textContent = `Hazine Odası’nda Deniz’le aynı odada yalnız kalan kişi Kerem’di.`;
       winCard.classList.add('show');
-      renderBoard();
-      renderRoster();
+      syncUI();
       winCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function resetGame() {
       stopTimer();
-      state = {
-        tool: 'place',
-        selected: 'elif',
-        placed: { '0,1': 'deniz' },
-        crosses: new Set(),
-        notes: {},
-        hintsLeft: 2,
-        hintTile: null,
-        solved: false,
-        startTs: null,
-        elapsedSec: 0,
-        timerId: null,
-      };
+      state = freshState();
       timerTxt.textContent = '00:00';
       clueBox.style.display = 'flex';
       checkBtn.style.display = 'flex';
       winCard.classList.remove('show');
       showFeedback('');
       setTool('place');
-      render();
-    }
-
-    function render() {
-      renderBoard();
-      renderRoster();
-      renderClue();
+      syncUI();
     }
 
     document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
       btn.addEventListener('click', () => setTool(btn.dataset.tool));
     });
+    autoXBtn.addEventListener('click', () => { state.autoX = !state.autoX; syncUI(); });
     hintBtn.addEventListener('click', useHint);
     checkBtn.addEventListener('click', checkSolution);
     document.getElementById('resetBtn').addEventListener('click', resetGame);
     document.getElementById('replayBtn').addEventListener('click', resetGame);
-
     document.getElementById('shareBtn').addEventListener('click', async () => {
       const sec = Math.max(2, state.elapsedSec || 1);
       const text = `Açık Dosya 4x4 Polisiye Sudoku mini vakasında katili ${sec} saniyede yakaladım! Sen daha hızlı çözebilir misin?`;
@@ -1360,7 +1382,8 @@
       }
     });
 
-    render();
+    initDOM();
+    syncUI();
   </script>
 </body>
 </html>
