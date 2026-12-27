@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Katili Yakalayabilir misin? Ücretsiz Online Mini Vaka | Açık Dosya: Polisiye Sudoku</title>
+  <meta name="description" content="4 tıkla katili bul! Kurulum yok, tamamen ücretsiz Türkçe polisiye mantık ve dedektif oyunu mini vakası. iOS ve Android için 200+ internetsiz vaka." />
+  <link rel="canonical" href="https://svgcreativestudio.com/acikdosya/oyna/" />
+  <meta property="og:title" content="Katili 10 saniyede yakalayabilir misin? | Açık Dosya" />
+  <meta property="og:description" content="Maktulle aynı odada yalnız kalan şüpheliyi bul. Kurulumsuz Türkçe mini vaka!" />
+  <meta property="og:url" content="https://svgcreativestudio.com/acikdosya/oyna/" />
+  <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Açık Dosya: 4 Tıkla Mini Vaka",
+    "inLanguage": "tr",
+    "genre": ["Puzzle", "Detective", "Logic"],
+    "playMode": "SinglePlayer",
+    "gamePlatform": "Web Browser",
+    "url": "https://svgcreativestudio.com/acikdosya/oyna/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #EBF1F6;
+      --ink: #1B1826;
+      --muted: #5A5468;
+      --card: #FFFFFF;
+      --accent: #EA580C;
+      --accent-dark: #C2410C;
+      --gold: #F59E0B;
+      --red: #DC2626;
+      --green: #0F766E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100svh;
+      background: linear-gradient(180deg, #E8F0F7 0%, #F5F2EB 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 32px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: #6B2138;
+      background: #FDECEF;
+      border: 1px solid #F4C2CE;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: center;
+      letter-spacing: -0.4px;
+    }
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #3D2414;
+      box-shadow: 0 18px 40px rgba(27,24,38,0.18);
+      background: #D9CBB2;
+    }
+    .board-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.045);
+    }
+    .room-lbl {
+      position: absolute;
+      background: rgba(255,253,248,0.94);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #4A2E1A;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+    }
+    .victim-tag {
+      position: absolute;
+      left: 76%;
+      top: 85.5%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .victim-badge {
+      background: var(--red);
+      color: #FFF;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #FFF;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+      letter-spacing: 0.4px;
+    }
+    .chalk {
+      position: absolute;
+      left: 76%;
+      top: 76.5%;
+      width: 50px;
+      height: 50px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.92;
+    }
+    .slot {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.95);
+      background: rgba(234,88,12,0.34);
+      box-shadow: 0 4px 12px rgba(234,88,12,0.35), inset 0 0 0 2px rgba(234,88,12,0.55);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      z-index: 6;
+      padding: 0;
+    }
+    .slot.open { animation: glowPulse 1.6s ease-in-out infinite; }
+    .slot.open::after {
+      content: '';
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.92);
+    }
+    .slot.filled {
+      background: #FFF;
+      border-color: var(--ink);
+      animation: none;
+      cursor: default;
+      overflow: visible;
+    }
+    .slot.filled img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .slot.killer {
+      border: 4px solid var(--red);
+      box-shadow: 0 0 0 6px rgba(220,38,38,0.34), 0 8px 20px rgba(0,0,0,0.35);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .killer-stamp {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-5deg);
+      background: var(--red);
+      color: #FFF;
+      font-weight: 900;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #FFF;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+    .slot.wrong {
+      animation: shake 0.34s ease;
+      background: var(--red);
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234,88,12,0.52), 0 4px 12px rgba(234,88,12,0.32); }
+      50% { box-shadow: 0 0 0 8px rgba(234,88,12,0.0), 0 4px 14px rgba(234,88,12,0.48); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(calc(-50% - 7px), -50%); }
+      75% { transform: translate(calc(-50% + 7px), -50%); }
+    }
+    .bedroom-alert {
+      position: absolute;
+      left: 50.5%;
+      top: 50.5%;
+      right: 2.5%;
+      bottom: 2.5%;
+      border: 4px solid var(--red);
+      border-radius: 10px;
+      background: rgba(220,38,38,0.14);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      z-index: 2;
+    }
+    .bedroom-alert.show { opacity: 1; }
+    .clue-card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 13px 15px;
+      border: 2px solid #E5DFD2;
+      box-shadow: 0 8px 22px rgba(27,24,38,0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 78px;
+    }
+    .clue-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #2563EB;
+      flex-shrink: 0;
+    }
+    .clue-text { font-size: 15.5px; font-weight: 800; line-height: 1.28; color: var(--ink); }
+    .clue-sub { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); margin-top: 3px; }
+    .clue-err { color: var(--red); font-weight: 800; font-size: 12.5px; margin-top: 3px; display: none; }
+    .roster { display: flex; gap: 10px; justify-content: center; margin-top: 2px; }
+    .r-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #D6CEC0;
+      overflow: hidden;
+      opacity: 0.38;
+      transition: all 0.2s ease;
+    }
+    .r-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .r-dot.active { opacity: 1; border: 3px solid #2563EB; transform: scale(1.12); }
+    .r-dot.done { opacity: 0.72; border-color: #16A34A; }
+    .win-card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px 16px;
+      border: 2px solid #E5DFD2;
+      box-shadow: 0 12px 28px rgba(27,24,38,0.12);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .win-card.show { display: flex; }
+    .rank-pill {
+      background: var(--green);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .win-time { font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+    .win-avg { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .cta-box {
+      width: 100%;
+      background: #EAF4FB;
+      border: 1.5px solid #C6E0F5;
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 2px;
+    }
+    .cta-head { font-size: 15px; font-weight: 900; color: var(--ink); }
+    .cta-desc { font-size: 12.5px; color: #3D4E5E; font-weight: 600; }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 17px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 var(--accent-dark);
+      transition: transform 0.1s ease;
+    }
+    .btn-primary:active { transform: translateY(2px); }
+    .btn-share {
+      width: 100%;
+      background: #FFF;
+      color: var(--ink);
+      border: 2px solid #D4CCBD;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .foot { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow">AÇIK DOSYA · 4 TIKLA MİNİ VAKA</div>
+    <h1>Maktulle kim yalnız kaldı?</h1>
+
+    <section class="board-wrap" aria-label="4 odalı kroki">
+      <img class="board-img" src="./assets/oyna_4room_manor.jpg" alt="4 odalı yalı krokisi" />
+
+      <div class="room-lbl" style="left:4.5%; top:3.5%;">Bahçe</div>
+      <div class="room-lbl" style="left:53.5%; top:3.5%;">Salon</div>
+      <div class="room-lbl" style="left:4.5%; top:52.5%;">Mutfak</div>
+      <div class="room-lbl" style="left:52%; top:52.5%;">Yatak Odası</div>
+
+      <div class="bedroom-alert" id="bedAlert"></div>
+
+      <!-- Subtle chalk outline inside open Bedroom right-bottom tile -->
+      <svg class="chalk" viewBox="0 0 64 64" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="32" cy="14" r="6" />
+        <path d="M16 28 L32 24 L48 31 M32 24 L30 42 L20 56 M30 42 L43 56" />
+      </svg>
+      <div class="victim-tag">
+        <span class="victim-badge">Maktul</span>
+      </div>
+
+      <button class="slot open" id="slot-garden"  style="left:32%; top:29%;" data-room="garden"  aria-label="Bahçe"></button>
+      <button class="slot open" id="slot-lounge"  style="left:58.5%; top:38.5%;" data-room="lounge"  aria-label="Salon berjer koltuk"></button>
+      <button class="slot open" id="slot-kitchen" style="left:11.5%; top:72%;" data-room="kitchen" aria-label="Mutfak ocak"></button>
+      <button class="slot open" id="slot-bedroom" style="left:81%; top:62.5%;" data-room="bedroom" aria-label="Yatak Odası"></button>
+    </section>
+
+    <section class="clue-card" id="clueCard">
+      <img class="clue-avatar" id="clueAvatar" src="./assets/c15.png" alt="Şüpheli portresi" />
+      <div>
+        <div class="clue-text" id="clueText">Elif berjer koltukta oturuyordu.</div>
+        <div class="clue-sub" id="clueSub">Doğru yere dokun.</div>
+        <div class="clue-err" id="clueErr">Tekrar dene! İfadedeki eşyaya bak.</div>
+      </div>
+    </section>
+
+    <div class="roster" id="roster">
+      <div class="r-dot active" data-i="0"><img src="./assets/c15.png" alt="Elif" /></div>
+      <div class="r-dot" data-i="1"><img src="./assets/c25.png" alt="Kerem" /></div>
+      <div class="r-dot" data-i="2"><img src="./assets/c01.png" alt="Selda" /></div>
+      <div class="r-dot" data-i="3"><img src="./assets/c09.png" alt="Murat" /></div>
+    </div>
+
+    <section class="win-card" id="winCard">
+      <div class="rank-pill">DEDEKTİF</div>
+      <div class="win-time" id="winTime">11 saniyede yakalandı!</div>
+      <div class="win-avg">Ortalama çözüm süresi: 9 saniye · Katil Murat</div>
+      <div class="cta-box">
+        <div class="cta-head">Sıradaki dosyan hazır</div>
+        <div class="cta-desc">200+ ücretsiz Türkçe vaka · İnternetsiz oynanır · iOS &amp; Android</div>
+        <a class="btn-primary" id="playBtn" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz Oyna</a>
+      </div>
+      <button class="btn-share" id="shareBtn" type="button">Arkadaşına meydan oku</button>
+    </section>
+
+    <div class="foot">Açık Dosya: Polisiye Sudoku · @acikdosyaoyunu</div>
+
+    <section style="width:100%;max-width:440px;margin-top:26px;padding:14px 16px;background:rgba(255,255,255,0.78);border:1.5px solid #D9CFC0;border-radius:16px;font-size:12.5px;color:#4E495E;line-height:1.5;text-align:center;">
+      <strong style="color:#1B1826;display:block;margin-bottom:4px;">Daha fazla Türkçe polisiye bulmaca</strong>
+      Tarayıcıda 4 tıkla denediğin bu mini vaka, 200+ internetsiz dosyadan oluşan mobil oyunun özetidir.<br/>
+      <a href="../murdoku-benzeri-oyunlar/" style="color:#6B2138;font-weight:800;text-decoration:none;">Benzer Oyunlar Karşılaştırması</a> ·
+      <a href="../katil-kim-oyunu/" style="color:#6B2138;font-weight:800;text-decoration:none;">2 Kişilik &amp; Parti Modu</a> ·
+      <a href="../polisiye-sudoku-nedir/" style="color:#6B2138;font-weight:800;text-decoration:none;">Nasıl Oynanır?</a>
+    </section>
+  </main>
+
+  <script>
+    const STEPS = [
+      { name: 'Elif',  img: './assets/c15.png', room: 'lounge',  text: 'Elif berjer koltukta oturuyordu.',         sub: 'Doğru yere dokun.' },
+      { name: 'Kerem', img: './assets/c25.png', room: 'garden',  text: 'Kerem bahçede hava alıyordu.',             sub: 'Doğru yere dokun.' },
+      { name: 'Selda', img: './assets/c01.png', room: 'kitchen', text: 'Selda mutfakta ocağın başındaydı.',        sub: 'Doğru yere dokun.' },
+      { name: 'Murat', img: './assets/c09.png', room: 'bedroom', text: 'Murat konuşmuyor. Tek bir oda boş kaldı!', sub: 'Son odaya dokun.' },
+    ];
+
+    let step = 0;
+    let startTs = null;
+    let solvedSec = 0;
+
+    const clueCard   = document.getElementById('clueCard');
+    const clueAvatar = document.getElementById('clueAvatar');
+    const clueText   = document.getElementById('clueText');
+    const clueSub    = document.getElementById('clueSub');
+    const clueErr    = document.getElementById('clueErr');
+    const roster     = document.getElementById('roster');
+    const winCard    = document.getElementById('winCard');
+    const winTime    = document.getElementById('winTime');
+    const bedAlert   = document.getElementById('bedAlert');
+    const shareBtn   = document.getElementById('shareBtn');
+
+    function updateClue() {
+      const s = STEPS[step];
+      clueAvatar.src = s.img;
+      clueAvatar.alt = s.name;
+      clueText.textContent = s.text;
+      clueSub.textContent = s.sub;
+      clueErr.style.display = 'none';
+      document.querySelectorAll('.r-dot').forEach((el, idx) => {
+        el.classList.toggle('active', idx === step);
+        el.classList.toggle('done', idx < step);
+      });
+    }
+
+    document.querySelectorAll('.slot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (step >= STEPS.length || btn.classList.contains('filled')) return;
+        if (startTs === null) startTs = Date.now();
+        const current = STEPS[step];
+        if (btn.dataset.room === current.room) {
+          btn.classList.remove('open', 'wrong');
+          btn.classList.add('filled');
+          btn.innerHTML = `<img src="${current.img}" alt="${current.name}" />`;
+          step++;
+          if (step >= STEPS.length) {
+            solvedSec = Math.max(2, Math.round((Date.now() - startTs) / 1000));
+            btn.classList.add('killer');
+            btn.insertAdjacentHTML('beforeend', '<span class="killer-stamp">KATİL</span>');
+            bedAlert.classList.add('show');
+            clueCard.style.display = 'none';
+            roster.style.display = 'none';
+            winTime.textContent = `${solvedSec} saniyede yakalandı!`;
+            shareBtn.textContent = `Arkadaşına meydan oku (${solvedSec} sn)`;
+            winCard.classList.add('show');
+            winCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } else {
+            updateClue();
+          }
+        } else {
+          btn.classList.remove('wrong');
+          void btn.offsetWidth;
+          btn.classList.add('wrong');
+          clueErr.style.display = 'block';
+          setTimeout(() => btn.classList.remove('wrong'), 360);
+        }
+      });
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const shareText = `Açık Dosya mini vakasında katili ${solvedSec} saniyede yakaladım! Sen daha hızlı bulabilir misin?`;
+      const shareUrl = 'https://svgcreativestudio.com/acikdosya/oyna/?src=share';
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Açık Dosya Mini Vaka', text: shareText, url: shareUrl }); return; } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+        shareBtn.textContent = 'Bağlantı kopyalandı!';
+      } catch {
+        shareBtn.textContent = shareUrl;
+      }
+    });
+  </script>
+</body>
+</html>

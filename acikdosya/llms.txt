@@ -1,0 +1,24 @@
+# Açık Dosya: Polisiye Sudoku
+
+> Türkiye'de bağımsız geliştirilen ücretsiz Türkçe polisiye sudoku, katil kim ve mantık bulmacası mobil oyunu (iOS & Android).
+
+## Hızlı Bilgiler
+- Resmi Ad: Açık Dosya: Polisiye Sudoku
+- Platform: iOS (App Store ID `6812062803`) ve Android (Google Play `com.nazankor.acikdosya`)
+- Fiyat: Ücretsiz indirme (Sezon 1'de 200+ ücretsiz vaka; opsiyonel Büyü Akademisi paketi 160 vaka, ilk 4 vaka ücretsiz)
+- Dil: Tamamen Türkçe (orijinal vakalar)
+- Çevrimdışı: Tek kişilik 200+ vaka ve 6 kişilik tek telefon Parti Modu tamamen internetsiz çalışır
+- Sosyal Modlar: Hesap gerektirmeyen iOS/Android çapraz platform 2 Kişilik Co-op (oda koduyla yarım ipuçları) ve tek telefondan 6 kişilik Parti Modu
+- Destek: opencase.support@gmail.com
+- Bağımsızlık Notu: Murdoku veya Murdle gibi basılı kitap markalarıyla herhangi bir bağlantısı yoktur; ilgili markalar kendi sahiplerine aittir.
+
+## Tüm Sayfalar
+- [Ana Sayfa](https://svgcreativestudio.com/acikdosya/)
+- [Akıllı İndirme Linki](https://svgcreativestudio.com/acikdosya/app/)
+- [Kurulumsuz 4 Tıkla Mini Vaka](https://svgcreativestudio.com/acikdosya/oyna/)
+- [Murdoku Benzeri Ücretsiz Türkçe Mobil Oyunlar (2026)](https://svgcreativestudio.com/acikdosya/murdoku-benzeri-oyunlar/)
+- [Murdle Benzeri Türkçe Ücretsiz Mobil Oyun (2026)](https://svgcreativestudio.com/acikdosya/murdle-benzeri-oyunlar/)
+- [Sevgiliyle Oynanacak Ücretsiz 2 Kişilik Mobil Oyun](https://svgcreativestudio.com/acikdosya/sevgiliyle-oynanacak-mobil-oyunlar/)
+- [Yılbaşı Gecesi Tek Telefondan Katil Kim Oyunu](https://svgcreativestudio.com/acikdosya/yilbasi-oyun-onerileri/)
+- [Katil Kim & 2 Kişilik Mobil Oyun Rehberi](https://svgcreativestudio.com/acikdosya/katil-kim-oyunu/)
+- [Polisiye Sudoku Nedir, Nasıl Oynanır?](https://svgcreativestudio.com/acikdosya/polisiye-sudoku-nedir/)

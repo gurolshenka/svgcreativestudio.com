@@ -3,22 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Açık Dosya: Polisiye Sudoku | Nazan Kor ile Katil Kim?</title>
-  <meta name="description" content="Açık Dosya: Polisiye Sudoku. 200 vakalık internetsiz Türkçe mantık bulmacası, 2 telefon Co-op ve Parti Modu!" />
+  <title>Açık Dosya: Polisiye Sudoku | Türkçe Dedektif ve Katil Kim Oyunu</title>
+  <meta name="description" content="Açık Dosya: Polisiye Sudoku. 200+ vakalık internetsiz Türkçe mantık bulmacası, 2 telefon Co-op ve tek telefondan Parti Modu. iOS ve Android için ücretsiz indir!" />
+  <link rel="canonical" href="https://svgcreativestudio.com/acikdosya/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://svgcreativestudio.com/acikdosya/" />
-  <meta property="og:title" content="Açık Dosya: Polisiye Sudoku | Nazan Kor ile Katil Kim?" />
-  <meta property="og:description" content="İfadeleri oku, çelişkiyi yakala, katili bul! 200 benzersiz vaka, 2 telefon Co-op ve Parti Modu, tamamen internetsiz." />
+  <meta property="og:title" content="Açık Dosya: Polisiye Sudoku | Türkçe Dedektif ve Katil Kim Oyunu" />
+  <meta property="og:description" content="İfadeleri oku, çelişkiyi yakala, katili bul! 200+ benzersiz vaka, 2 telefon Co-op ve Parti Modu, tamamen internetsiz." />
   <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Açık Dosya: Polisiye Sudoku" />
-  <meta name="twitter:description" content="200 vakalık internetsiz Türkçe polisiye sudoku, 2 telefon Co-op ve Parti Modu." />
+  <meta name="twitter:description" content="200+ vakalık internetsiz Türkçe polisiye sudoku, 2 telefon Co-op ve Parti Modu." />
   <meta name="twitter:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <meta name="theme-color" content="#310C18" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Açık Dosya: Polisiye Sudoku",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Puzzle Game",
+    "inLanguage": "tr",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+    "url": "https://svgcreativestudio.com/acikdosya/",
+    "downloadUrl": [
+      "https://apps.apple.com/app/id6812062803",
+      "https://play.google.com/store/apps/details?id=com.nazankor.acikdosya"
+    ],
+    "description": "200'den fazla internetsiz Türkçe vaka, oda kodlu 2 kişilik Co-op ve tek telefondan 6 kişilik Parti Modu içeren ücretsiz polisiye sudoku ve dedektif oyunu."
+  }
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -244,6 +263,7 @@
     </div>
 
     <a class="btn red" id="btnOpenApp" href="acikdosya://challenge" style="display:none">Oyunda Hemen Aç</a>
+    <a class="btn red" id="btnTryWeb" href="./oyna/?src=home">Kurulumsuz Mini Vakayı Oyna (4 Tık)</a>
 
     <div class="stores">
       <div class="stores-lbl" id="storesLbl">Ücretsiz indir ve ilk soruşturmana başla:</div>
@@ -253,10 +273,19 @@
       </div>
     </div>
 
+    <p class="hint" id="seoNav" style="margin-top:12px;">
+      <a href="./murdoku-benzeri-oyunlar/">Murdoku Karşılaştırma</a> ·
+      <a href="./murdle-benzeri-oyunlar/">Murdle Benzeri</a> ·
+      <a href="./sevgiliyle-oynanacak-mobil-oyunlar/">Sevgiliyle 2 Kişilik</a> ·
+      <a href="./yilbasi-oyun-onerileri/">Yılbaşı Partisi</a> ·
+      <a href="./katil-kim-oyunu/">Katil Kim</a> ·
+      <a href="./polisiye-sudoku-nedir/">Nasıl Oynanır?</a>
+    </p>
+
     <p class="hint" id="hintTxt">
       Destek: <a href="mailto:opencase.support@gmail.com">opencase.support@gmail.com</a> ·
       <a href="/acikdosya/privacy/" target="_blank" rel="noopener">Gizlilik</a> ·
-      <a href="/acikdosya/terms.html">Koşullar</a> · <a href="/">SVG Creative Studio</a>
+      <a href="/acikdosya/terms.html" target="_blank" rel="noopener">Koşullar</a>
     </p>
   </main>
 
@@ -305,6 +334,7 @@
 
       if (code) {
         document.getElementById('highlightsRow').style.display = 'none';
+        document.getElementById('btnTryWeb').style.display = 'none';
         document.getElementById('detailsBox').style.display = 'flex';
         document.getElementById('btnOpenApp').style.display = 'flex';
         document.getElementById('storesLbl').textContent = 'Uygulama yüklü değil mi? Ücretsiz indir:';
