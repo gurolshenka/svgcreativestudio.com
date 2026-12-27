@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Katili Yakalayabilir misin? Ücretsiz Online Mini Vaka | Açık Dosya: Polisiye Sudoku</title>
-  <meta name="description" content="4 tıkla katili bul! Kurulum yok, tamamen ücretsiz Türkçe polisiye mantık ve dedektif oyunu mini vakası. iOS ve Android için 200+ internetsiz vaka." />
+  <title>Polisiye Sudoku Mini Vaka Oyna | Açık Dosya: Polisiye Sudoku</title>
+  <meta name="description" content="Gerçek 4x4 Polisiye Sudoku tahtasını tarayıcıda ücretsiz dene! İfadeleri oku, satır ve sütun kurallarıyla şüphelileri yerleştir, katili yakala." />
   <link rel="canonical" href="https://svgcreativestudio.com/acikdosya/oyna/" />
-  <meta property="og:title" content="Katili 10 saniyede yakalayabilir misin? | Açık Dosya" />
-  <meta property="og:description" content="Maktulle aynı odada yalnız kalan şüpheliyi bul. Kurulumsuz Türkçe mini vaka!" />
+  <meta property="og:title" content="Katili yakalayabilir misin? Gerçek Mini Vaka | Açık Dosya" />
+  <meta property="og:description" content="4x4 Polisiye Sudoku tahtasında ifadeleri çöz, maktulle aynı odada kalan katili bul. Kurulum yok!" />
   <meta property="og:url" content="https://svgcreativestudio.com/acikdosya/oyna/" />
   <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
   <link rel="icon" type="image/png" href="../favicon.png" />
@@ -15,7 +15,7 @@
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
-    "name": "Açık Dosya: 4 Tıkla Mini Vaka",
+    "name": "Açık Dosya: Polisiye Sudoku Mini Vaka",
     "inLanguage": "tr",
     "genre": ["Puzzle", "Detective", "Logic"],
     "playMode": "SinglePlayer",
@@ -26,460 +26,1341 @@
   </script>
   <style>
     :root {
-      --bg: #EBF1F6;
+      --bg1: #521428;
+      --bg2: #340C19;
+      --bg3: #1E060E;
       --ink: #1B1826;
-      --muted: #5A5468;
-      --card: #FFFFFF;
-      --accent: #EA580C;
-      --accent-dark: #C2410C;
-      --gold: #F59E0B;
-      --red: #DC2626;
-      --green: #0F766E;
+      --wall: #1B1622;
+      --cream: #FCF7EB;
+      --gold: #F4C44E;
+      --gold-hi: #FFF2BE;
+      --red: #C82843;
+      --red-bright: #E11D48;
+      --green: #16A34A;
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-b: rgba(255, 255, 255, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       min-height: 100svh;
-      background: linear-gradient(180deg, #E8F0F7 0%, #F5F2EB 100%);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #FFFDF7;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg2);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.022) 0 12px, transparent 12px 24px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.022) 0 12px, transparent 12px 24px),
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(244,196,78,0.12), transparent 65%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 52%, var(--bg3) 100%);
+    }
+    body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px 32px;
+      padding: 10px 12px 28px;
     }
-    .shell {
+    .game {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       display: flex;
       flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Top Header (matches real game chrome) */
+    .topbar {
+      display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
     }
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      color: #6B2138;
-      background: #FDECEF;
-      border: 1px solid #F4C2CE;
-      padding: 5px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
-    h1 {
-      font-size: 26px;
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid var(--glass-b);
+      background: var(--glass);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 16px;
       font-weight: 900;
-      line-height: 1.12;
-      text-align: center;
-      letter-spacing: -0.4px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .board-wrap {
+    .icon-btn:active { transform: scale(0.94); }
+    .case-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .case-pill {
+      background: rgba(244,196,78,0.18);
+      border: 1px solid rgba(244,196,78,0.52);
+      color: #FFE082;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(28, 7, 14, 0.76);
+      border: 1.5px solid rgba(244,196,78,0.34);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFF6DC;
+      flex-shrink: 0;
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EF4444;
+    }
+    .rule-strip {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 244, 214, 0.88);
+      letter-spacing: 0.1px;
+    }
+
+    /* Board Wrapper with K/G/B/D Compass Markers */
+    .board-stage {
+      position: relative;
+      padding: 15px 15px 16px;
+    }
+    .compass {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 900;
+      color: rgba(255, 232, 180, 0.85);
+      pointer-events: none;
+      user-select: none;
+    }
+    .compass.n { top: 0; left: 50%; transform: translateX(-50%); }
+    .compass.s { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .compass.w { left: 2px; top: 50%; transform: translateY(-50%); }
+    .compass.e { right: 2px; top: 50%; transform: translateY(-50%); }
+
+    .board-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 3px solid #3D2414;
-      box-shadow: 0 18px 40px rgba(27,24,38,0.18);
-      background: #D9CBB2;
+      border: 4.5px solid var(--wall);
+      border-radius: 14px;
+      background: var(--wall);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.48), 0 0 0 1px rgba(255,255,255,0.12);
+      overflow: visible;
     }
-    .board-img {
+    .grid {
+      position: relative;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.045);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      border-radius: 9px;
+      overflow: hidden;
     }
-    .room-lbl {
+
+    /* Room Tag Pills sitting on Outer Walls */
+    .room-tab {
       position: absolute;
-      background: rgba(255,253,248,0.94);
+      z-index: 18;
+      background: #FFFDF7;
       color: var(--ink);
-      font-weight: 800;
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1.5px solid #4A2E1A;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-      pointer-events: none;
-      z-index: 4;
-      white-space: nowrap;
-    }
-    .victim-tag {
-      position: absolute;
-      left: 76%;
-      top: 85.5%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .victim-badge {
-      background: var(--red);
-      color: #FFF;
       font-size: 10px;
       font-weight: 900;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1.5px solid #FFF;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.28);
-      letter-spacing: 0.4px;
-    }
-    .chalk {
-      position: absolute;
-      left: 76%;
-      top: 76.5%;
-      width: 50px;
-      height: 50px;
-      transform: translate(-50%, -50%);
+      border: 1.8px solid var(--wall);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
       pointer-events: none;
-      z-index: 3;
-      opacity: 0.92;
+      white-space: nowrap;
+      line-height: 1.25;
     }
-    .slot {
-      position: absolute;
-      width: 52px;
-      height: 52px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 2.5px solid rgba(255,255,255,0.95);
-      background: rgba(234,88,12,0.34);
-      box-shadow: 0 4px 12px rgba(234,88,12,0.35), inset 0 0 0 2px rgba(234,88,12,0.55);
+    .room-tab.hl {
+      background: #FFE082;
+    }
+
+    /* Individual Square Tile */
+    .tile {
+      position: relative;
+      border: none;
+      padding: 0;
+      background: #F4EEE5;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-      z-index: 6;
-      padding: 0;
-    }
-    .slot.open { animation: glowPulse 1.6s ease-in-out infinite; }
-    .slot.open::after {
-      content: '';
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px dashed rgba(255,255,255,0.92);
-    }
-    .slot.filled {
-      background: #FFF;
-      border-color: var(--ink);
-      animation: none;
-      cursor: default;
       overflow: visible;
+      outline: none;
+      user-select: none;
+      transition: filter 0.12s ease;
     }
-    .slot.filled img {
+    .tile:active { filter: brightness(0.95); }
+
+    /* Authentic Room Floor Patterns (matching real game screenshots) */
+    .room-hazine {
+      background-color: #EDE4F6;
+      background-image:
+        repeating-linear-gradient(135deg, rgba(130,96,170,0.085) 0 10px, transparent 10px 20px),
+        repeating-linear-gradient(45deg, rgba(130,96,170,0.06) 0 10px, transparent 10px 20px);
+    }
+    .room-sergi {
+      background-color: #F4E3D6;
+      background-image:
+        linear-gradient(rgba(165,112,78,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(165,112,78,0.10) 1px, transparent 1px);
+      background-size: 18px 10px;
+    }
+    .room-avlu {
+      background-color: #DCECD5;
+      background-image:
+        radial-gradient(circle at 25% 32%, rgba(74,124,68,0.14) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 72% 68%, rgba(74,124,68,0.14) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 60% 25%, rgba(255,255,255,0.28) 0 1.5px, transparent 2px);
+      background-size: 28px 28px;
+    }
+    .room-giris {
+      background-color: #DCE8EF;
+      background-image:
+        linear-gradient(45deg, rgba(72,108,128,0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(72,108,128,0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(72,108,128,0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(72,108,128,0.08) 75%);
+      background-size: 22px 22px;
+    }
+
+    /* Inner tile borders (thin) + Room walls (thick dark) */
+    .tile {
+      border-top: 1px solid rgba(27,22,34,0.14);
+      border-right: 1px solid rgba(27,22,34,0.14);
+      border-bottom: 1px solid rgba(27,22,34,0.14);
+      border-left: 1px solid rgba(27,22,34,0.14);
+    }
+    .tile.wt { border-top: 3.5px solid var(--wall); }
+    .tile.wr { border-right: 3.5px solid var(--wall); }
+    .tile.wb { border-bottom: 3.5px solid var(--wall); }
+    .tile.wl { border-left: 3.5px solid var(--wall); }
+
+    /* White doorway gaps on wall edges */
+    .door {
+      position: absolute;
+      background: #FFFDF7;
+      border-radius: 3px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .door.v { width: 5px; height: 22px; top: 50%; transform: translateY(-50%); }
+    .door.v.r { right: -4.5px; }
+    .door.v.l { left: -4.5px; }
+    .door.h { height: 5px; width: 22px; left: 50%; transform: translateX(-50%); }
+    .door.h.b { bottom: -4.5px; }
+    .door.h.t { top: -4.5px; }
+
+    /* Props inside tiles */
+    .prop-img {
+      position: absolute;
+      width: 68%;
+      height: 68%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18));
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .prop-img.rug { width: 82%; height: 82%; }
+    .prop-img.under { opacity: 0.34; transform: scale(0.84); }
+    .prop-img.crossed { opacity: 0.32; transform: scale(0.88); }
+
+    /* Subtle Sudoku guide crosshair */
+    .tile.guide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(244, 196, 78, 0.16);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tile.hint-glow::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 0 0 3px rgba(244,196,78,0.35), inset 0 0 12px rgba(244,196,78,0.35);
+      pointer-events: none;
+      z-index: 15;
+      animation: hintPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes hintPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .tile.conflict::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 3px solid #DC2626;
+      border-radius: 7px;
+      background: rgba(220,38,38,0.18);
+      pointer-events: none;
+      z-index: 14;
+    }
+    .tile.win-room::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.22);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Cross (X) mark */
+    .x-mark {
+      position: relative;
+      z-index: 9;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      color: #B91C1C;
+      text-shadow: 0 0 8px rgba(255,255,255,0.95), 0 0 3px rgba(255,255,255,0.95);
+      pointer-events: none;
+    }
+
+    /* Corner Pencil Notes */
+    .notes {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      display: flex;
+      gap: 3px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .note-chip {
+      font-size: 10px;
+      font-weight: 900;
+      color: #FFF;
+      padding: 0 4px;
+      border-radius: 4px;
+      line-height: 1.35;
+    }
+
+    /* Placed Character Token on Tile */
+    .token {
+      position: relative;
+      z-index: 8;
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--ring, #2563EB);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.16s cubic-bezier(.2,1.4,.4,1);
+    }
+    .token.locked { cursor: default; }
+    .token.killer {
+      background: #DC2626 !important;
+      box-shadow: 0 0 0 4px rgba(220,38,38,0.45), 0 8px 18px rgba(0,0,0,0.45);
+      transform: scale(1.06);
+    }
+    .token img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
+      border: 1.5px solid #FFF;
       display: block;
     }
-    .slot.killer {
-      border: 4px solid var(--red);
-      box-shadow: 0 0 0 6px rgba(220,38,38,0.34), 0 8px 20px rgba(0,0,0,0.35);
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-    .killer-stamp {
+    .token-tag {
       position: absolute;
-      bottom: -14px;
+      bottom: -8px;
       left: 50%;
-      transform: translateX(-50%) rotate(-5deg);
-      background: var(--red);
-      color: #FFF;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FFE082;
+      font-size: 8.5px;
       font-weight: 900;
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
       border: 1.5px solid #FFF;
-      letter-spacing: 0.6px;
       white-space: nowrap;
+      line-height: 1.25;
+      letter-spacing: 0.3px;
     }
-    .slot.wrong {
-      animation: shake 0.34s ease;
-      background: var(--red);
+    .token-tag.victim {
+      background: #DC2626;
+      color: #FFF;
+      top: -9px;
+      bottom: auto;
     }
-    @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(234,88,12,0.52), 0 4px 12px rgba(234,88,12,0.32); }
-      50% { box-shadow: 0 0 0 8px rgba(234,88,12,0.0), 0 4px 14px rgba(234,88,12,0.48); }
+    .token-tag.killer-stamp {
+      background: #DC2626;
+      color: #FFF;
+      font-size: 9.5px;
+      padding: 1px 7px;
+      transform: translateX(-50%) rotate(-5deg);
     }
+    @keyframes popIn {
+      0% { transform: scale(0.62); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .shake { animation: shake 0.32s ease; }
     @keyframes shake {
-      0%, 100% { transform: translate(-50%, -50%); }
-      25% { transform: translate(calc(-50% - 7px), -50%); }
-      75% { transform: translate(calc(-50% + 7px), -50%); }
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
-    .bedroom-alert {
-      position: absolute;
-      left: 50.5%;
-      top: 50.5%;
-      right: 2.5%;
-      bottom: 2.5%;
-      border: 4px solid var(--red);
-      border-radius: 10px;
-      background: rgba(220,38,38,0.14);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      z-index: 2;
+
+    /* Toolbar (exact 5-button real game strip) */
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
-    .bedroom-alert.show { opacity: 1; }
-    .clue-card {
-      width: 100%;
-      background: var(--card);
-      border-radius: 18px;
-      padding: 13px 15px;
-      border: 2px solid #E5DFD2;
-      box-shadow: 0 8px 22px rgba(27,24,38,0.08);
+    .tool-btn {
+      position: relative;
+      height: 50px;
+      border-radius: 13px;
+      border: 1.5px solid var(--glass-b);
+      background: rgba(255,255,255,0.09);
+      color: #FFF5DE;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 78px;
-    }
-    .clue-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2.5px solid #2563EB;
-      flex-shrink: 0;
-    }
-    .clue-text { font-size: 15.5px; font-weight: 800; line-height: 1.28; color: var(--ink); }
-    .clue-sub { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); margin-top: 3px; }
-    .clue-err { color: var(--red); font-weight: 800; font-size: 12.5px; margin-top: 3px; display: none; }
-    .roster { display: flex; gap: 10px; justify-content: center; margin-top: 2px; }
-    .r-dot {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid #D6CEC0;
-      overflow: hidden;
-      opacity: 0.38;
-      transition: all 0.2s ease;
-    }
-    .r-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .r-dot.active { opacity: 1; border: 3px solid #2563EB; transform: scale(1.12); }
-    .r-dot.done { opacity: 0.72; border-color: #16A34A; }
-    .win-card {
-      width: 100%;
-      background: var(--card);
-      border-radius: 22px;
-      padding: 18px 16px;
-      border: 2px solid #E5DFD2;
-      box-shadow: 0 12px 28px rgba(27,24,38,0.12);
-      text-align: center;
-      display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
-    .win-card.show { display: flex; }
-    .rank-pill {
+    .tool-btn:active { transform: scale(0.95); }
+    .tool-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-btn.active {
+      background: linear-gradient(180deg, #FFF7D6 0%, #FDE68A 100%);
+      color: var(--ink);
+      border-color: #1B1826;
+      box-shadow: 0 3px 0 #1B1826;
+    }
+    .hint-badge {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--ink);
+      padding: 0 4px;
+    }
+
+    /* Suspect Roster Row */
+    .roster {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .suspect-card {
+      position: relative;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 6px 4px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #FFF6E0;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .suspect-card.active {
+      background: #FFFDF7;
+      color: var(--ink);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(244,196,78,0.42), 0 6px 14px rgba(0,0,0,0.28);
+      transform: translateY(-2px);
+    }
+    .suspect-card.placed .av-ring::after {
+      content: '✓';
+      position: absolute;
+      right: -3px;
+      bottom: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
       background: var(--green);
       color: #FFF;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 1.2px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFF;
     }
-    .win-time { font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.1; }
-    .win-avg { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .cta-box {
+    .suspect-card.victim-card {
+      background: rgba(220,38,38,0.16);
+      border-color: rgba(248,113,113,0.55);
+    }
+    .suspect-card.victim-card.active {
+      background: #FFF5F5;
+      color: var(--ink);
+      border-color: #DC2626;
+    }
+    .av-ring {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: var(--ring, #2563EB);
+    }
+    .av-ring img {
       width: 100%;
-      background: #EAF4FB;
-      border: 1.5px solid #C6E0F5;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #FFF;
+      display: block;
+    }
+    .victim-pill {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #DC2626;
+      color: #FFF;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1.5px solid #FFF;
+      letter-spacing: 0.4px;
+      z-index: 4;
+    }
+    .s-name { font-size: 11.5px; font-weight: 900; line-height: 1; }
+
+    /* Cream Speech-Bubble Clue Box */
+    .clue-box {
+      background: var(--cream);
+      color: var(--ink);
       border-radius: 16px;
-      padding: 13px;
+      padding: 11px 13px;
+      border: 2px solid #1B1826;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.28);
+      min-height: 82px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .clue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .clue-who { font-size: 13px; font-weight: 900; color: var(--ink); }
+    .clue-role { font-size: 11px; font-weight: 700; color: #675F74; }
+    .clue-badge {
+      background: #310C18;
+      color: #FFE082;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .clue-badge.v { background: #DC2626; color: #FFF; }
+    .clue-quote { font-size: 14px; font-weight: 700; line-height: 1.32; color: var(--ink); }
+    .clue-quote mark {
+      background: #FFE588;
+      color: #1B1826;
+      padding: 0 4px;
+      border-radius: 5px;
+      font-weight: 900;
+    }
+    .feedback {
+      font-size: 12px;
+      font-weight: 800;
+      color: #B91C1C;
+      background: #FEE2E2;
+      border: 1.5px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: center;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.info {
+      color: #78350F;
+      background: #FEF3C7;
+      border-color: #FCD34D;
+    }
+
+    /* Check Button (real game bottom CTA) */
+    .check-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.68);
+      font-size: 15.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+    .check-btn.ready {
+      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .check-btn.ready:active { transform: translateY(2px); }
+
+    /* Win Card */
+    .win-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px 15px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 9px;
+    }
+    .win-card.show { display: flex; animation: popIn 0.22s ease; }
+    .rank-pill {
+      background: #15803D;
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .win-title { font-size: 22px; font-weight: 900; line-height: 1.15; }
+    .win-sub { font-size: 12.8px; color: #4E495E; font-weight: 700; line-height: 1.38; }
+    .cta-panel {
+      width: 100%;
+      background: #310C18;
+      color: #FFFDF7;
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-top: 2px;
     }
-    .cta-head { font-size: 15px; font-weight: 900; color: var(--ink); }
-    .cta-desc { font-size: 12.5px; color: #3D4E5E; font-weight: 600; }
-    .btn-primary {
+    .cta-panel b { font-size: 14.5px; color: #FFE082; }
+    .cta-panel span { font-size: 12px; color: #EADCE0; font-weight: 600; }
+    .btn-store {
       display: block;
       width: 100%;
-      background: var(--accent);
-      color: #FFF;
+      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
+      color: var(--ink);
       text-decoration: none;
       font-weight: 900;
-      font-size: 17px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      box-shadow: 0 5px 0 var(--accent-dark);
-      transition: transform 0.1s ease;
+      font-size: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 #1B1826;
     }
-    .btn-primary:active { transform: translateY(2px); }
-    .btn-share {
+    .win-actions {
       width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-sec {
       background: #FFF;
       color: var(--ink);
-      border: 2px solid #D4CCBD;
+      border: 2px solid #D0C5B2;
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 12.5px;
       font-weight: 800;
-      font-size: 14px;
-      padding: 11px 14px;
-      border-radius: 12px;
       cursor: pointer;
     }
-    .foot { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; text-align: center; }
+
+    /* Compact SEO Footer */
+    .seo-foot {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 11.5px;
+      color: rgba(255,244,220,0.84);
+      text-align: center;
+      line-height: 1.55;
+    }
+    .seo-foot a {
+      color: #FFE082;
+      text-decoration: none;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="eyebrow">AÇIK DOSYA · 4 TIKLA MİNİ VAKA</div>
-    <h1>Maktulle kim yalnız kaldı?</h1>
-
-    <section class="board-wrap" aria-label="4 odalı kroki">
-      <img class="board-img" src="./assets/oyna_4room_manor.jpg" alt="4 odalı yalı krokisi" />
-
-      <div class="room-lbl" style="left:4.5%; top:3.5%;">Bahçe</div>
-      <div class="room-lbl" style="left:53.5%; top:3.5%;">Salon</div>
-      <div class="room-lbl" style="left:4.5%; top:52.5%;">Mutfak</div>
-      <div class="room-lbl" style="left:52%; top:52.5%;">Yatak Odası</div>
-
-      <div class="bedroom-alert" id="bedAlert"></div>
-
-      <!-- Subtle chalk outline inside open Bedroom right-bottom tile -->
-      <svg class="chalk" viewBox="0 0 64 64" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="32" cy="14" r="6" />
-        <path d="M16 28 L32 24 L48 31 M32 24 L30 42 L20 56 M30 42 L43 56" />
-      </svg>
-      <div class="victim-tag">
-        <span class="victim-badge">Maktul</span>
+  <main class="game">
+    <header class="topbar">
+      <div class="title-wrap">
+        <a class="icon-btn" href="../" aria-label="Ana sayfa">‹</a>
+        <span class="case-title">Taç Vitrinindeki İz</span>
+        <span class="case-pill">4×4</span>
       </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="timer-pill" id="timerPill"><span class="rec-dot"></span><span id="timerTxt">00:00</span></div>
+        <button class="icon-btn" id="resetBtn" type="button" title="Sıfırla" aria-label="Sıfırla">↺</button>
+      </div>
+    </header>
 
-      <button class="slot open" id="slot-garden"  style="left:32%; top:29%;" data-room="garden"  aria-label="Bahçe"></button>
-      <button class="slot open" id="slot-lounge"  style="left:58.5%; top:38.5%;" data-room="lounge"  aria-label="Salon berjer koltuk"></button>
-      <button class="slot open" id="slot-kitchen" style="left:11.5%; top:72%;" data-room="kitchen" aria-label="Mutfak ocak"></button>
-      <button class="slot open" id="slot-bedroom" style="left:81%; top:62.5%;" data-room="bedroom" aria-label="Yatak Odası"></button>
-    </section>
+    <div class="rule-strip">Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b></div>
 
-    <section class="clue-card" id="clueCard">
-      <img class="clue-avatar" id="clueAvatar" src="./assets/c15.png" alt="Şüpheli portresi" />
-      <div>
-        <div class="clue-text" id="clueText">Elif berjer koltukta oturuyordu.</div>
-        <div class="clue-sub" id="clueSub">Doğru yere dokun.</div>
-        <div class="clue-err" id="clueErr">Tekrar dene! İfadedeki eşyaya bak.</div>
+    <section class="board-stage" aria-label="4x4 Polisiye Sudoku Tahtası">
+      <span class="compass n">K</span>
+      <span class="compass s">G</span>
+      <span class="compass w">B</span>
+      <span class="compass e">D</span>
+
+      <div class="board-frame" id="boardFrame">
+        <div class="room-tab" id="tab-hazine" style="left:9%; top:-11px;">Hazine Odası</div>
+        <div class="room-tab" id="tab-sergi"  style="right:9%; top:-11px;">Sergi Koridoru</div>
+        <div class="room-tab" id="tab-avlu"   style="left:16%; bottom:-11px;">İç Avlu</div>
+        <div class="room-tab" id="tab-giris"  style="right:14%; bottom:-11px;">Giriş Holü</div>
+
+        <div class="grid" id="grid"></div>
       </div>
     </section>
 
-    <div class="roster" id="roster">
-      <div class="r-dot active" data-i="0"><img src="./assets/c15.png" alt="Elif" /></div>
-      <div class="r-dot" data-i="1"><img src="./assets/c25.png" alt="Kerem" /></div>
-      <div class="r-dot" data-i="2"><img src="./assets/c01.png" alt="Selda" /></div>
-      <div class="r-dot" data-i="3"><img src="./assets/c09.png" alt="Murat" /></div>
+    <div class="toolbar" role="toolbar" aria-label="Araçlar">
+      <button class="tool-btn" data-tool="note" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Not</span>
+      </button>
+      <button class="tool-btn" data-tool="cross" type="button">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Çarpı</span>
+      </button>
+      <button class="tool-btn active" data-tool="place" type="button">
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Yerleştir</span>
+      </button>
+      <button class="tool-btn" data-tool="erase" type="button">
+        <svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>
+        <span>Sil</span>
+      </button>
+      <button class="tool-btn" id="hintBtn" type="button">
+        <span class="hint-badge" id="hintCount">2</span>
+        <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
+        <span>İpucu</span>
+      </button>
     </div>
 
-    <section class="win-card" id="winCard">
-      <div class="rank-pill">DEDEKTİF</div>
-      <div class="win-time" id="winTime">11 saniyede yakalandı!</div>
-      <div class="win-avg">Ortalama çözüm süresi: 9 saniye · Katil Murat</div>
-      <div class="cta-box">
-        <div class="cta-head">Sıradaki dosyan hazır</div>
-        <div class="cta-desc">200+ ücretsiz Türkçe vaka · İnternetsiz oynanır · iOS &amp; Android</div>
-        <a class="btn-primary" id="playBtn" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz Oyna</a>
+    <div class="roster" id="roster"></div>
+
+    <div class="clue-box" id="clueBox">
+      <div class="clue-head">
+        <div>
+          <span class="clue-who" id="clueWho">Elif Yılmaz</span>
+          <span class="clue-role" id="clueRole"> · K · İç Mimar</span>
+        </div>
+        <span class="clue-badge" id="clueBadge">Sorgu (1)</span>
       </div>
-      <button class="btn-share" id="shareBtn" type="button">Arkadaşına meydan oku</button>
+      <div class="clue-quote" id="clueQuote"></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="check-btn" id="checkBtn" type="button">✓ Kontrol Et (0/3)</button>
+
+    <section class="win-card" id="winCard">
+      <div class="rank-pill">DEDEKTİF · VAKA ÇÖZÜLDÜ</div>
+      <div class="win-title" id="winTitle">Katil Kerem yakalandı!</div>
+      <div class="win-sub" id="winSub">Hazine Odası'nda Deniz'le aynı odada yalnız kalan kişi Kerem'di.</div>
+      <div class="cta-panel">
+        <b>Oyunda 200+ Farklı Vaka Var!</b>
+        <span>6×6 &amp; 7×7 haritalar · Yalancı tanıklar · 2 Kişilik Co-op · İnternetsiz</span>
+        <a class="btn-store" id="storeBtn" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz İndir (iOS &amp; Android)</a>
+      </div>
+      <div class="win-actions">
+        <button class="btn-sec" id="shareBtn" type="button">Arkadaşına gönder</button>
+        <button class="btn-sec" id="replayBtn" type="button">Tekrar oyna</button>
+      </div>
     </section>
 
-    <div class="foot">Açık Dosya: Polisiye Sudoku · @acikdosyaoyunu</div>
-
-    <section style="width:100%;max-width:440px;margin-top:26px;padding:14px 16px;background:rgba(255,255,255,0.78);border:1.5px solid #D9CFC0;border-radius:16px;font-size:12.5px;color:#4E495E;line-height:1.5;text-align:center;">
-      <strong style="color:#1B1826;display:block;margin-bottom:4px;">Daha fazla Türkçe polisiye bulmaca</strong>
-      Tarayıcıda 4 tıkla denediğin bu mini vaka, 200+ internetsiz dosyadan oluşan mobil oyunun özetidir.<br/>
-      <a href="../murdoku-benzeri-oyunlar/" style="color:#6B2138;font-weight:800;text-decoration:none;">Benzer Oyunlar Karşılaştırması</a> ·
-      <a href="../katil-kim-oyunu/" style="color:#6B2138;font-weight:800;text-decoration:none;">2 Kişilik &amp; Parti Modu</a> ·
-      <a href="../polisiye-sudoku-nedir/" style="color:#6B2138;font-weight:800;text-decoration:none;">Nasıl Oynanır?</a>
-    </section>
+    <footer class="seo-foot">
+      Gerçek mobil oyundaki <b>Polisiye Sudoku</b> tahtasının 4×4 mini denemesidir · @acikdosyaoyunu<br />
+      <a href="../murdoku-benzeri-oyunlar/">Benzer Oyunlar</a> ·
+      <a href="../katil-kim-oyunu/">2 Kişilik &amp; Parti</a> ·
+      <a href="../polisiye-sudoku-nedir/">Nasıl Oynanır?</a>
+    </footer>
   </main>
 
   <script>
-    const STEPS = [
-      { name: 'Elif',  img: './assets/c15.png', room: 'lounge',  text: 'Elif berjer koltukta oturuyordu.',         sub: 'Doğru yere dokun.' },
-      { name: 'Kerem', img: './assets/c25.png', room: 'garden',  text: 'Kerem bahçede hava alıyordu.',             sub: 'Doğru yere dokun.' },
-      { name: 'Selda', img: './assets/c01.png', room: 'kitchen', text: 'Selda mutfakta ocağın başındaydı.',        sub: 'Doğru yere dokun.' },
-      { name: 'Murat', img: './assets/c09.png', room: 'bedroom', text: 'Murat konuşmuyor. Tek bir oda boş kaldı!', sub: 'Son odaya dokun.' },
-    ];
+    const CHARS = {
+      deniz: {
+        id: 'deniz', name: 'Deniz', full: 'Deniz Kaya', initial: 'D',
+        role: 'K · Küratör', ring: '#DC2626', img: './assets/c14.png',
+        locked: true, badge: 'MAKTUL',
+        quote: '“<mark>Hazine Odası’nda</mark> öldürüldüm. Benim olduğum <mark>satır ve sütunda</mark> başka kimse olamaz.”',
+      },
+      elif: {
+        id: 'elif', name: 'Elif', full: 'Elif Yılmaz', initial: 'E',
+        role: 'K · İç Mimar', ring: '#EC4899', img: './assets/c15.png',
+        locked: false, answer: '3,2', badge: 'Sorgu (1)',
+        quote: '“<mark>Kırmızı koltukta</mark> oturan tek kişi bendim.”',
+      },
+      selda: {
+        id: 'selda', name: 'Selda', full: 'Selda Arslan', initial: 'S',
+        role: 'K · Avukat', ring: '#2563EB', img: './assets/c27.png',
+        locked: false, answer: '2,3', badge: 'Sorgu (2)',
+        quote: '“<mark>Kırmızı kilimin</mark> üzerindeydim. <mark>Deniz’le aynı satırda</mark> olamam.”',
+      },
+      kerem: {
+        id: 'kerem', name: 'Kerem', full: 'Kerem Demir', initial: 'K',
+        role: 'E · Yazar', ring: '#D97706', img: './assets/c25.png',
+        locked: false, answer: '1,0', badge: 'Sorgu (3)',
+        quote: '“Elif ve Selda yerleşince geriye <mark>tek bir satır ve tek bir sütun</mark> kalıyor.”',
+      },
+    };
+    const SUSPECT_ORDER = ['elif', 'selda', 'kerem'];
+    const ROSTER_ORDER = ['deniz', 'elif', 'selda', 'kerem'];
 
-    let step = 0;
-    let startTs = null;
-    let solvedSec = 0;
+    // Exact 4 connected rooms on a 4x4 grid (row 0..3, col 0..3)
+    const ROOM_MAP = {
+      '0,0': 'hazine', '0,1': 'hazine', '1,0': 'hazine',
+      '0,2': 'sergi',  '0,3': 'sergi',  '1,1': 'sergi', '1,2': 'sergi', '1,3': 'sergi',
+      '2,0': 'avlu',   '2,1': 'avlu',   '3,0': 'avlu',  '3,1': 'avlu',
+      '2,2': 'giris',  '2,3': 'giris',  '3,2': 'giris', '3,3': 'giris',
+    };
 
-    const clueCard   = document.getElementById('clueCard');
-    const clueAvatar = document.getElementById('clueAvatar');
-    const clueText   = document.getElementById('clueText');
-    const clueSub    = document.getElementById('clueSub');
-    const clueErr    = document.getElementById('clueErr');
-    const roster     = document.getElementById('roster');
-    const winCard    = document.getElementById('winCard');
-    const winTime    = document.getElementById('winTime');
-    const bedAlert   = document.getElementById('bedAlert');
-    const shareBtn   = document.getElementById('shareBtn');
+    // Real game furniture sprites placed on square tiles
+    const PROPS = {
+      '0,0': { src: './assets/crown.png',    alt: 'Taç vitrini' },
+      '0,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
+      '1,1': { src: './assets/screen.png',   alt: 'Paravan' },
+      '1,3': { src: './assets/rope.png',     alt: 'Kırmızı şerit' },
+      '2,0': { src: './assets/fountain.png', alt: 'Çeşme' },
+      '2,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
+      '3,0': { src: './assets/plant.png',    alt: 'Saksı bitkisi' },
+      '3,2': { src: './assets/armchair.png', alt: 'Kırmızı koltuk' },
+      '3,3': { src: './assets/coatrack.png', alt: 'Vestiyer' },
+    };
 
-    function updateClue() {
-      const s = STEPS[step];
-      clueAvatar.src = s.img;
-      clueAvatar.alt = s.name;
-      clueText.textContent = s.text;
-      clueSub.textContent = s.sub;
-      clueErr.style.display = 'none';
-      document.querySelectorAll('.r-dot').forEach((el, idx) => {
-        el.classList.toggle('active', idx === step);
-        el.classList.toggle('done', idx < step);
+    // White doorways on room walls
+    const DOORS = {
+      '0,1': [{ side: 'r', dir: 'v' }],
+      '1,0': [{ side: 'b', dir: 'h' }],
+      '1,2': [{ side: 'b', dir: 'h' }],
+      '2,1': [{ side: 'r', dir: 'v' }],
+    };
+
+    let state = {
+      tool: 'place',
+      selected: 'elif',
+      placed: { '0,1': 'deniz' }, // Victim Deniz pre-locked in Hazine Odası
+      crosses: new Set(),
+      notes: {}, // key -> Set of initials
+      hintsLeft: 2,
+      hintTile: null,
+      solved: false,
+      startTs: null,
+      elapsedSec: 0,
+      timerId: null,
+    };
+
+    const gridEl = document.getElementById('grid');
+    const rosterEl = document.getElementById('roster');
+    const clueBox = document.getElementById('clueBox');
+    const clueWho = document.getElementById('clueWho');
+    const clueRole = document.getElementById('clueRole');
+    const clueBadge = document.getElementById('clueBadge');
+    const clueQuote = document.getElementById('clueQuote');
+    const feedbackEl = document.getElementById('feedback');
+    const checkBtn = document.getElementById('checkBtn');
+    const hintBtn = document.getElementById('hintBtn');
+    const hintCount = document.getElementById('hintCount');
+    const timerTxt = document.getElementById('timerTxt');
+    const winCard = document.getElementById('winCard');
+    const boardFrame = document.getElementById('boardFrame');
+
+    function startTimer() {
+      if (state.timerId || state.solved) return;
+      state.startTs = Date.now();
+      state.timerId = setInterval(() => {
+        state.elapsedSec = Math.floor((Date.now() - state.startTs) / 1000);
+        const m = String(Math.floor(state.elapsedSec / 60)).padStart(2, '0');
+        const s = String(state.elapsedSec % 60).padStart(2, '0');
+        timerTxt.textContent = `${m}:${s}`;
+      }, 250);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function showFeedback(msg, isInfo = false) {
+      if (!msg) {
+        feedbackEl.className = 'feedback';
+        feedbackEl.textContent = '';
+        return;
+      }
+      feedbackEl.textContent = msg;
+      feedbackEl.className = 'feedback show' + (isInfo ? ' info' : '');
+    }
+
+    function findCharTile(charId) {
+      for (const [k, v] of Object.entries(state.placed)) {
+        if (v === charId) return k;
+      }
+      return null;
+    }
+
+    function getConflicts() {
+      const bad = new Set();
+      const entries = Object.entries(state.placed);
+      for (let i = 0; i < entries.length; i++) {
+        const [k1] = entries[i];
+        const [r1, c1] = k1.split(',').map(Number);
+        for (let j = i + 1; j < entries.length; j++) {
+          const [k2] = entries[j];
+          const [r2, c2] = k2.split(',').map(Number);
+          if (r1 === r2 || c1 === c2) {
+            bad.add(k1);
+            bad.add(k2);
+          }
+        }
+      }
+      return bad;
+    }
+
+    function renderBoard() {
+      gridEl.innerHTML = '';
+      const conflicts = getConflicts();
+      const selPos = findCharTile(state.selected);
+      const selR = selPos ? Number(selPos.split(',')[0]) : -1;
+      const selC = selPos ? Number(selPos.split(',')[1]) : -1;
+
+      document.getElementById('tab-hazine').classList.toggle('hl', state.solved || state.selected === 'deniz');
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const key = `${r},${c}`;
+          const room = ROOM_MAP[key];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tile room-${room}`;
+          btn.dataset.key = key;
+          btn.setAttribute('aria-label', `${room} ${r + 1}. satır ${c + 1}. sütun`);
+
+          // Room walls
+          if (r === 0 || ROOM_MAP[`${r - 1},${c}`] !== room) btn.classList.add('wt');
+          if (c === 3 || ROOM_MAP[`${r},${c + 1}`] !== room) btn.classList.add('wr');
+          if (r === 3 || ROOM_MAP[`${r + 1},${c}`] !== room) btn.classList.add('wb');
+          if (c === 0 || ROOM_MAP[`${r},${c - 1}`] !== room) btn.classList.add('wl');
+
+          // Guides & states
+          if (selPos && (r === selR || c === selC) && !state.solved) btn.classList.add('guide');
+          if (conflicts.has(key)) btn.classList.add('conflict');
+          if (state.hintTile === key && !state.solved) btn.classList.add('hint-glow');
+          if (state.solved && room === 'hazine') btn.classList.add('win-room');
+
+          // Doors
+          if (DOORS[key]) {
+            DOORS[key].forEach(d => {
+              const dr = document.createElement('span');
+              dr.className = `door ${d.dir} ${d.side}`;
+              btn.appendChild(dr);
+            });
+          }
+
+          const occupantId = state.placed[key];
+          const prop = PROPS[key];
+          if (prop) {
+            const img = document.createElement('img');
+            img.src = prop.src;
+            img.alt = prop.alt;
+            img.className = 'prop-img' + (prop.rug ? ' rug' : '') + (occupantId ? ' under' : state.crosses.has(key) ? ' crossed' : '');
+            btn.appendChild(img);
+          }
+
+          // Corner pencil notes
+          if (!occupantId && state.notes[key] && state.notes[key].size > 0 && !state.crosses.has(key)) {
+            const nWrap = document.createElement('div');
+            nWrap.className = 'notes';
+            state.notes[key].forEach(ch => {
+              const sp = document.createElement('span');
+              sp.className = 'note-chip';
+              const meta = Object.values(CHARS).find(x => x.initial === ch);
+              sp.style.background = meta ? meta.ring : '#334155';
+              sp.textContent = ch;
+              nWrap.appendChild(sp);
+            });
+            btn.appendChild(nWrap);
+          }
+
+          // Cross (X) mark
+          if (!occupantId && state.crosses.has(key)) {
+            const x = document.createElement('span');
+            x.className = 'x-mark';
+            x.textContent = '×';
+            btn.appendChild(x);
+          }
+
+          // Placed Suspect / Victim Token
+          if (occupantId) {
+            const ch = CHARS[occupantId];
+            const tk = document.createElement('div');
+            const isKiller = state.solved && occupantId === 'kerem';
+            tk.className = 'token' + (ch.locked ? ' locked' : '') + (isKiller ? ' killer' : '');
+            tk.style.setProperty('--ring', ch.ring);
+            const av = document.createElement('img');
+            av.src = ch.img;
+            av.alt = ch.name;
+            tk.appendChild(av);
+
+            if (ch.locked) {
+              const tag = document.createElement('span');
+              tag.className = 'token-tag victim';
+              tag.textContent = 'MAKTUL';
+              tk.appendChild(tag);
+            }
+            const nm = document.createElement('span');
+            nm.className = 'token-tag' + (isKiller ? ' killer-stamp' : '');
+            nm.textContent = isKiller ? 'KATİL!' : ch.name;
+            tk.appendChild(nm);
+            btn.appendChild(tk);
+          }
+
+          btn.addEventListener('click', () => handleTileClick(key));
+          gridEl.appendChild(btn);
+        }
+      }
+
+      const placedSuspects = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
+      checkBtn.textContent = `✓ Kontrol Et (${placedSuspects}/3)`;
+      checkBtn.classList.toggle('ready', placedSuspects === 3 && !state.solved);
+      hintCount.textContent = String(state.hintsLeft);
+    }
+
+    function renderRoster() {
+      rosterEl.innerHTML = '';
+      ROSTER_ORDER.forEach(id => {
+        const ch = CHARS[id];
+        const card = document.createElement('button');
+        card.type = 'button';
+        const isPlaced = !ch.locked && Boolean(findCharTile(id));
+        card.className = 'suspect-card'
+          + (state.selected === id ? ' active' : '')
+          + (isPlaced ? ' placed' : '')
+          + (ch.locked ? ' victim-card' : '');
+        card.style.setProperty('--ring', ch.ring);
+
+        if (ch.locked) {
+          const vp = document.createElement('span');
+          vp.className = 'victim-pill';
+          vp.textContent = 'MAKTUL';
+          card.appendChild(vp);
+        }
+        const ring = document.createElement('div');
+        ring.className = 'av-ring';
+        const img = document.createElement('img');
+        img.src = ch.img;
+        img.alt = ch.name;
+        ring.appendChild(img);
+        card.appendChild(ring);
+
+        const nm = document.createElement('span');
+        nm.className = 's-name';
+        nm.textContent = ch.name;
+        card.appendChild(nm);
+
+        card.addEventListener('click', () => {
+          state.selected = id;
+          if (state.tool !== 'place' && !ch.locked) setTool('place');
+          showFeedback('');
+          render();
+        });
+        rosterEl.appendChild(card);
       });
     }
 
-    document.querySelectorAll('.slot').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (step >= STEPS.length || btn.classList.contains('filled')) return;
-        if (startTs === null) startTs = Date.now();
-        const current = STEPS[step];
-        if (btn.dataset.room === current.room) {
-          btn.classList.remove('open', 'wrong');
-          btn.classList.add('filled');
-          btn.innerHTML = `<img src="${current.img}" alt="${current.name}" />`;
-          step++;
-          if (step >= STEPS.length) {
-            solvedSec = Math.max(2, Math.round((Date.now() - startTs) / 1000));
-            btn.classList.add('killer');
-            btn.insertAdjacentHTML('beforeend', '<span class="killer-stamp">KATİL</span>');
-            bedAlert.classList.add('show');
-            clueCard.style.display = 'none';
-            roster.style.display = 'none';
-            winTime.textContent = `${solvedSec} saniyede yakalandı!`;
-            shareBtn.textContent = `Arkadaşına meydan oku (${solvedSec} sn)`;
-            winCard.classList.add('show');
-            winCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          } else {
-            updateClue();
-          }
-        } else {
-          btn.classList.remove('wrong');
-          void btn.offsetWidth;
-          btn.classList.add('wrong');
-          clueErr.style.display = 'block';
-          setTimeout(() => btn.classList.remove('wrong'), 360);
-        }
-      });
-    });
+    function renderClue() {
+      const ch = CHARS[state.selected];
+      clueWho.textContent = ch.full;
+      clueRole.textContent = ` · ${ch.role}`;
+      clueBadge.textContent = ch.badge;
+      clueBadge.className = 'clue-badge' + (ch.locked ? ' v' : '');
+      clueQuote.innerHTML = ch.quote;
+    }
 
-    shareBtn.addEventListener('click', async () => {
-      const shareText = `Açık Dosya mini vakasında katili ${solvedSec} saniyede yakaladım! Sen daha hızlı bulabilir misin?`;
-      const shareUrl = 'https://svgcreativestudio.com/acikdosya/oyna/?src=share';
+    function setTool(tool) {
+      state.tool = tool;
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tool === tool);
+      });
+    }
+
+    function handleTileClick(key) {
+      if (state.solved) return;
+      startTimer();
+      showFeedback('');
+      const occupant = state.placed[key];
+
+      if (state.tool === 'cross') {
+        if (occupant) {
+          showFeedback('Önce karakteri kaldır (Sil veya Yerleştir).', true);
+          return;
+        }
+        if (state.crosses.has(key)) state.crosses.delete(key);
+        else state.crosses.add(key);
+        renderBoard();
+        return;
+      }
+
+      if (state.tool === 'note') {
+        if (occupant || CHARS[state.selected].locked) return;
+        state.crosses.delete(key);
+        if (!state.notes[key]) state.notes[key] = new Set();
+        const chInit = CHARS[state.selected].initial;
+        if (state.notes[key].has(chInit)) state.notes[key].delete(chInit);
+        else state.notes[key].add(chInit);
+        renderBoard();
+        return;
+      }
+
+      if (state.tool === 'erase') {
+        if (occupant && CHARS[occupant].locked) {
+          showFeedback('Maktul Deniz sabit, kaldırılamaz.', true);
+          return;
+        }
+        delete state.placed[key];
+        state.crosses.delete(key);
+        delete state.notes[key];
+        render();
+        return;
+      }
+
+      // Place tool
+      if (occupant && CHARS[occupant].locked) {
+        state.selected = 'deniz';
+        showFeedback('Maktul Deniz Hazine Odası’nda sabit (1. satır, 2. sütun).', true);
+        render();
+        return;
+      }
+
+      const activeChar = CHARS[state.selected];
+      if (activeChar.locked) {
+        const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id)) || 'elif';
+        state.selected = nextFree;
+        showFeedback(`${CHARS[nextFree].name} seçildi. İfadesine göre kareye dokun!`, true);
+        render();
+        return;
+      }
+
+      // If tapping same character tile, pick it up
+      if (occupant === state.selected) {
+        delete state.placed[key];
+        render();
+        return;
+      }
+
+      // Remove suspect's previous location, remove any non-locked occupant on target tile
+      const oldPos = findCharTile(state.selected);
+      if (oldPos) delete state.placed[oldPos];
+      if (occupant && !CHARS[occupant].locked) delete state.placed[key];
+
+      state.crosses.delete(key);
+      delete state.notes[key];
+      state.placed[key] = state.selected;
+      if (state.hintTile === key) state.hintTile = null;
+
+      // Conflict warning
+      const conflicts = getConflicts();
+      if (conflicts.has(key)) {
+        showFeedback('Dikkat! Aynı satır veya sütunda iki kişi olamaz.');
+      } else {
+        // Smart auto-advance to next unplaced suspect
+        const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id));
+        if (nextFree) state.selected = nextFree;
+      }
+
+      render();
+    }
+
+    function useHint() {
+      if (state.solved || state.hintsLeft <= 0) return;
+      startTimer();
+      state.hintsLeft--;
+
+      // First hint: mark Deniz's row (0) & col (1) with X so Sudoku rule clicks instantly!
+      const denizBlocked = ['0,0', '0,2', '0,3', '1,1', '2,1', '3,1'];
+      const unmarked = denizBlocked.filter(k => !state.placed[k] && !state.crosses.has(k));
+      if (unmarked.length > 0 && state.hintsLeft === 1) {
+        unmarked.forEach(k => state.crosses.add(k));
+        showFeedback('İpucu: Deniz’in satırı ve sütunu çarpılandı! Üstteki kilim elendi.', true);
+        render();
+        return;
+      }
+
+      // Highlight next unplaced or misplaced suspect's exact tile
+      const targetId = SUSPECT_ORDER.find(id => findCharTile(id) !== CHARS[id].answer);
+      if (targetId) {
+        state.selected = targetId;
+        state.hintTile = CHARS[targetId].answer;
+        setTool('place');
+        showFeedback(`İpucu: ${CHARS[targetId].name} için altın çerçeveli kareye dokun!`, true);
+        render();
+      }
+    }
+
+    function checkSolution() {
+      if (state.solved) return;
+      const placedCount = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
+      if (placedCount < 3) {
+        showFeedback(`Önce 3 şüphelinin tamamını yerleştir (${placedCount}/3).`, true);
+        return;
+      }
+      const conflicts = getConflicts();
+      if (conflicts.size > 0) {
+        boardFrame.classList.remove('shake');
+        void boardFrame.offsetWidth;
+        boardFrame.classList.add('shake');
+        showFeedback('Aynı satır veya sütunda iki kişi var! Kırmızı karelere bak.');
+        return;
+      }
+      const wrong = SUSPECT_ORDER.find(id => findCharTile(id) !== CHARS[id].answer);
+      if (wrong) {
+        boardFrame.classList.remove('shake');
+        void boardFrame.offsetWidth;
+        boardFrame.classList.add('shake');
+        state.selected = wrong;
+        if (wrong === 'elif') showFeedback('Elif’in ifadesine bak: Kırmızı koltukta oturuyordu!');
+        else if (wrong === 'selda') showFeedback('Selda’nın ifadesine bak: Kırmızı kilimin üzerindeydi!');
+        else showFeedback('Satır ve sütunları tekrar kontrol et!');
+        render();
+        return;
+      }
+
+      // SOLVED!
+      stopTimer();
+      state.solved = true;
+      state.hintTile = null;
+      const sec = Math.max(2, state.elapsedSec || 1);
+      showFeedback('');
+      clueBox.style.display = 'none';
+      checkBtn.style.display = 'none';
+      document.getElementById('winTitle').textContent = `${sec} saniyede yakalandı: Katil Kerem!`;
+      document.getElementById('winSub').textContent = `Hazine Odası’nda Deniz’le aynı odada yalnız kalan kişi Kerem’di.`;
+      winCard.classList.add('show');
+      renderBoard();
+      renderRoster();
+      winCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetGame() {
+      stopTimer();
+      state = {
+        tool: 'place',
+        selected: 'elif',
+        placed: { '0,1': 'deniz' },
+        crosses: new Set(),
+        notes: {},
+        hintsLeft: 2,
+        hintTile: null,
+        solved: false,
+        startTs: null,
+        elapsedSec: 0,
+        timerId: null,
+      };
+      timerTxt.textContent = '00:00';
+      clueBox.style.display = 'flex';
+      checkBtn.style.display = 'flex';
+      winCard.classList.remove('show');
+      showFeedback('');
+      setTool('place');
+      render();
+    }
+
+    function render() {
+      renderBoard();
+      renderRoster();
+      renderClue();
+    }
+
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+      btn.addEventListener('click', () => setTool(btn.dataset.tool));
+    });
+    hintBtn.addEventListener('click', useHint);
+    checkBtn.addEventListener('click', checkSolution);
+    document.getElementById('resetBtn').addEventListener('click', resetGame);
+    document.getElementById('replayBtn').addEventListener('click', resetGame);
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const sec = Math.max(2, state.elapsedSec || 1);
+      const text = `Açık Dosya 4x4 Polisiye Sudoku mini vakasında katili ${sec} saniyede yakaladım! Sen daha hızlı çözebilir misin?`;
+      const url = 'https://svgcreativestudio.com/acikdosya/oyna/?src=share';
       if (navigator.share) {
-        try { await navigator.share({ title: 'Açık Dosya Mini Vaka', text: shareText, url: shareUrl }); return; } catch {}
+        try { await navigator.share({ title: 'Açık Dosya Mini Vaka', text, url }); return; } catch {}
       }
       try {
-        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-        shareBtn.textContent = 'Bağlantı kopyalandı!';
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        document.getElementById('shareBtn').textContent = 'Bağlantı kopyalandı!';
       } catch {
-        shareBtn.textContent = shareUrl;
+        document.getElementById('shareBtn').textContent = 'Kopyalanamadı';
       }
     });
+
+    render();
   </script>
 </body>
 </html>
