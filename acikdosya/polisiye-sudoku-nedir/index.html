@@ -44,6 +44,10 @@
     .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 900; font-size: 14.5px; text-decoration: none; }
     .btn-gold { background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%); color: #1B1826; }
     .btn-ghost { background: transparent; color: #FFF8EC; border: 2px solid #FFE082; }
+    .shot-inline { display: grid; grid-template-columns: 205px 1fr; gap: 18px; align-items: center; margin: 14px 0 18px; background: #FFFDF7; border: 1.5px solid #D8CCB5; border-radius: 18px; padding: 14px; }
+    .shot-inline img { width: 100%; height: auto; border-radius: 12px; border: 2px solid #1B1826; display: block; }
+    .shot-inline figcaption { font-size: 12px; color: #5C556B; font-weight: 700; margin-top: 6px; text-align: center; }
+    @media (max-width: 560px) { .shot-inline { grid-template-columns: 1fr; } .shot-inline figure { max-width: 225px; margin: 0 auto; } }
     footer { margin-top: 22px; padding-top: 12px; border-top: 1.5px dashed rgba(27,24,38,0.18); font-size: 12px; color: #6C667D; text-align: center; }
     footer a { color: #310C18; font-weight: 800; text-decoration: none; }
   </style>
@@ -62,16 +66,22 @@
     <h1>Polisiye Sudoku Nedir, Nasıl Oynanır?</h1>
     <p>Polisiye sudoku, rakamlar yerine <strong>şüphelileri ve oda eşyalarını</strong> yerleştirdiğin bir sözel mantık bulmacasıdır. KPSS sözel mantık sorularını veya gazete bulmacalarını sevenlerin hızla alışacağı 4 basit kuralı vardır; tahmin gerekmez, her vaka tek bir kesin çözüme çıkar.</p>
 
-    <ol>
-      <li><strong>Kesin ipucuyla başla:</strong> “Berjer koltuktaydım” ya da “ocağın başındaydım” gibi tek kareyi tarif eden şüphelileri krokiye koy.</li>
-      <li><strong>Satır ve sütun elemesi:</strong> Her satırda ve her sütunda yalnızca bir şüpheli bulunabilir. Yerleşen kişinin aynı satırındaki ve sütunundaki diğer kareleri çarpı (×) ile ele.</li>
-      <li><strong>Yalancı şüpheliyi yakala:</strong> İleri dosyalarda şüphelilerden biri bilerek yalan söyler. Krokideki boşlukla çakışan ifadeyi yakaladığında onu işaretlersin.</li>
-      <li><strong>Son odaya bak ve yüzleştir:</strong> Tüm şüpheliler yerleştiğinde maktulle aynı odada yalnız kalan kişi katildir. Yüzleşme ekranında doğru kanıtı önüne koyup itiraf ettirirsin.</li>
-    </ol>
+    <div class="shot-inline">
+      <figure>
+        <img src="../media/tac-vitrini-tahta.webp" alt="Polisiye sudoku tahtası örneği: Taç Vitrinindeki İz" width="480" height="1038" loading="lazy" />
+        <figcaption>Gerçek oyun tahtası (Taç Vitrinindeki İz)</figcaption>
+      </figure>
+      <ol style="margin:0;">
+        <li><strong>Kesin ipucuyla başla:</strong> “Berjer koltuktaydım” ya da “kırmızı kilimdeydim” gibi tek kareyi tarif eden şüphelileri krokiye koy.</li>
+        <li><strong>Satır ve sütun elemesi:</strong> Her satırda ve her sütunda yalnızca bir şüpheli bulunabilir. Yerleşen kişinin aynı satırındaki ve sütunundaki diğer kareleri çarpı (×) ile ele.</li>
+        <li><strong>Yalancı şüpheliyi yakala:</strong> İleri dosyalarda şüphelilerden biri bilerek yalan söyler. Krokideki boşlukla çakışan ifadeyi yakaladığında onu işaretlersin.</li>
+        <li><strong>Son odaya bak ve yüzleştir:</strong> Tüm şüpheliler yerleştiğinde maktulle aynı odada yalnız kalan kişi katildir. Yüzleşme ekranında doğru kanıtı önüne koyup itiraf ettirirsin.</li>
+      </ol>
+    </div>
 
     <section class="cta">
       <h2>Kuralları 10 Saniyede Uygulayarak Öğren</h2>
-      <p>4 tıkla çözülen ücretsiz mini vaka seni bekliyor.</p>
+      <p>Klasik + Yalancı Tanık 4×4 mini vakalarını tarayıcıda ücretsiz çöz.</p>
       <div class="btns">
         <a class="btn btn-gold" href="../oyna/?src=seo_rehber">Mini Vakayı Çöz</a>
         <a class="btn btn-ghost" href="../app/?src=seo_rehber">Uygulamayı İndir</a>

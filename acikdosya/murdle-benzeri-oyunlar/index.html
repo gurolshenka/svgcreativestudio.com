@@ -53,6 +53,10 @@
     .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; font-weight: 900; font-size: 14.5px; text-decoration: none; }
     .btn-gold { background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%); color: #1B1826; }
     .btn-ghost { background: transparent; color: #FFF8EC; border: 2px solid #FFE082; }
+    .shot-card { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; margin: 16px 0 18px; background: #FFFDF7; border: 1.5px solid #D8CCB5; border-radius: 18px; padding: 14px; }
+    .shot-card img { width: 100%; height: auto; border-radius: 12px; border: 2px solid #1B1826; display: block; }
+    .shot-card figcaption { font-size: 12px; color: #5C556B; font-weight: 700; margin-top: 6px; text-align: center; }
+    @media (max-width: 560px) { .shot-card { grid-template-columns: 1fr; } .shot-card figure { max-width: 230px; margin: 0 auto; } }
     footer { margin-top: 22px; padding-top: 12px; border-top: 1.5px dashed rgba(27,24,38,0.18); font-size: 12px; color: #6C667D; text-align: center; }
     footer a { color: #310C18; font-weight: 800; text-decoration: none; }
   </style>
@@ -74,14 +78,22 @@
       <strong>Bağımsızlık Notu:</strong> <em>Açık Dosya: Polisiye Sudoku</em> bağımsız bir Türkçe mobil oyundur. <em>Murdle</em> markası kendi hak sahiplerine aittir; herhangi bir resmi bağ veya sponsorluk yoktur.
     </div>
 
-    <h2>Klasik Tablodan Farkı Ne?</h2>
-    <p><strong>1. Görsel Kroki Üzerinde Eleme:</strong> Metin tablosuna tik atmak yerine şüphelileri doğrudan oda eşyalarının bulunduğu krokiye yerleştirirsin; satır ve sütun elemeleri otomatik çarpı (×) ile takip edilir.</p>
-    <p><strong>2. Yalancı Şüpheli ve Yüzleşme:</strong> İleri vakalarda ifadelerden biri bilerek yalan söyler. Çelişkiyi yakalayıp şüpheliyi doğru kanıtla yüzleştirdiğinde itiraf sahnesi açılır.</p>
-    <p><strong>3. Tek Başına, 2 Kişilik veya 6 Kişilik:</strong> Sezon 1'deki 200+ vaka ve tek telefondan 6 kişilik Parti Modu internetsiz çalışır; ayrıca hesap açmadan oda kodlu 2 kişilik Co-op oynanabilir.</p>
+    <div class="shot-card">
+      <figure>
+        <img src="../media/kar-oteli-yalanci.webp" alt="Kar Altındaki Otel gerçek mobil oyun ekranı" width="480" height="1038" loading="lazy" />
+        <figcaption>1 Yalancı Tanık modu (Kar Altındaki Otel)</figcaption>
+      </figure>
+      <div>
+        <h2 style="margin-top:0;">Klasik Tablodan Farkı Ne?</h2>
+        <p><strong>1. Görsel Kroki Üzerinde Eleme:</strong> Metin tablosuna tik atmak yerine şüphelileri doğrudan oda eşyalarının bulunduğu krokiye yerleştirirsin; satır ve sütun elemeleri otomatik çarpı (×) ile takip edilir.</p>
+        <p><strong>2. Yalancı Şüpheli ve Yüzleşme:</strong> İleri vakalarda ifadelerden biri bilerek yalan söyler. Çelişkiyi yakalayıp şüpheliyi doğru kanıtla yüzleştirdiğinde itiraf sahnesi açılır.</p>
+        <p style="margin-bottom:0;"><strong>3. Tek Başına, 2 Kişilik veya 6 Kişilik:</strong> Sezon 1'deki 200+ vaka ve tek telefondan 6 kişilik Parti Modu internetsiz çalışır; ayrıca hesap açmadan oda kodlu 2 kişilik Co-op oynanabilir.</p>
+      </div>
+    </div>
 
     <section class="cta">
-      <h2>10 Saniyede Tarayıcıda Dene</h2>
-      <p>Kurulum yok. 4 tıkla ilk mini vakayı çöz, ardından iOS veya Android'de ücretsiz devam et.</p>
+      <h2>Tarayıcıda Ücretsiz Dene</h2>
+      <p>Kurulum yok. Klasik ve Yalancı Tanık 4×4 mini vakalarını çöz, ardından iOS veya Android'de ücretsiz devam et.</p>
       <div class="btns">
         <a class="btn btn-gold" href="../oyna/?src=seo_murdle">Mini Vakayı Şimdi Oyna</a>
         <a class="btn btn-ghost" href="../app/?src=seo_murdle">Ücretsiz İndir</a>

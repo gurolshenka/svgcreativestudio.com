@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Polisiye Sudoku Mini Vaka Oyna | Açık Dosya: Polisiye Sudoku</title>
-  <meta name="description" content="Gerçek 4x4 Polisiye Sudoku tahtasını tarayıcıda ücretsiz dene! İfadeleri oku, otomatik çarpı yardımıyla şüphelileri yerleştir, katili yakala." />
+  <title>Polisiye Sudoku Mini Vaka Oyna (Klasik + Yalancı Tanık) | Açık Dosya</title>
+  <meta name="description" content="Gerçek 4x4 Polisiye Sudoku tahtasını tarayıcıda ücretsiz dene! İki vaka: Taç Vitrinindeki İz ve 1 Yalancı Tanık içeren Kar Altındaki Otel. Kurulum yok!" />
   <link rel="canonical" href="https://svgcreativestudio.com/acikdosya/oyna/" />
-  <meta property="og:title" content="Katili yakalayabilir misin? Gerçek Mini Vaka | Açık Dosya" />
-  <meta property="og:description" content="4x4 Polisiye Sudoku tahtasında ifadeleri çöz, maktulle aynı odada kalan katili bul. Kurulum yok!" />
+  <meta property="og:title" content="Katili ve yalancıyı yakalayabilir misin? | Açık Dosya Mini Vaka" />
+  <meta property="og:description" content="4x4 Polisiye Sudoku tahtasında 2 ücretsiz vaka: Klasik ve 1 Yalancı Tanık. Kurulum yok!" />
   <meta property="og:url" content="https://svgcreativestudio.com/acikdosya/oyna/" />
   <meta property="og:image" content="https://svgcreativestudio.com/acikdosya/og-cover.png" />
   <link rel="icon" type="image/png" href="../favicon.png" />
@@ -49,193 +49,78 @@
         radial-gradient(ellipse 90% 45% at 50% 0%, rgba(244,196,78,0.12), transparent 65%),
         linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 52%, var(--bg3) 100%);
     }
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 12px 28px;
-    }
-    .game {
-      width: 100%;
-      max-width: 430px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    body { display: flex; flex-direction: column; align-items: center; padding: 10px 12px 28px; }
+    .game { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 8px; }
 
     /* Top Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 0;
-    }
-    .title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 0; }
+    .title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      border: 1.5px solid var(--glass-b);
-      background: var(--glass);
-      color: #FFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 11px; border: 1.5px solid var(--glass-b);
+      background: var(--glass); color: #FFF; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
     .icon-btn:active { transform: scale(0.94); }
-    .case-title {
-      font-size: 16.5px;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .case-title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .case-pill {
-      background: rgba(244,196,78,0.18);
-      border: 1px solid rgba(244,196,78,0.52);
-      color: #FFE082;
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: rgba(244,196,78,0.18); border: 1px solid rgba(244,196,78,0.52); color: #FFE082;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.6px; padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0;
     }
+    .case-pill.liar { background: rgba(225,29,72,0.28); border-color: rgba(251,113,133,0.7); color: #FFE4E6; }
     .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(28, 7, 14, 0.76);
-      border: 1.5px solid rgba(244,196,78,0.34);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #FFF6DC;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(28, 7, 14, 0.76);
+      border: 1.5px solid rgba(244,196,78,0.34); padding: 5px 9px; border-radius: 999px;
+      font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 900; color: #FFF6DC; flex-shrink: 0;
     }
-    .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; }
+    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #EF4444; }
 
-    /* Rule & Auto-X toggle strip */
-    .rule-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 2px;
+    /* Compact Case Switcher */
+    .case-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .case-tab {
+      background: rgba(255,255,255,0.08); color: rgba(255,244,214,0.82); border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 6px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .rule-strip {
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 244, 214, 0.9);
-      line-height: 1.25;
+    .case-tab.active {
+      background: rgba(244,196,78,0.22); border-color: var(--gold); color: #FFE082;
     }
+    .case-tab .done-dot { color: #4ADE80; font-weight: 900; }
+
+    .rule-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+    .rule-strip { font-size: 11px; font-weight: 700; color: rgba(255, 244, 214, 0.9); line-height: 1.25; }
     .autox-btn {
-      background: rgba(244,196,78,0.22);
-      color: #FFE082;
-      border: 1.5px solid rgba(244,196,78,0.55);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 10.5px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: rgba(244,196,78,0.22); color: #FFE082; border: 1.5px solid rgba(244,196,78,0.55);
+      border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .autox-btn.off {
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.65);
-      border-color: rgba(255,255,255,0.22);
-    }
+    .autox-btn.off { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.22); }
 
     /* Board Stage */
-    .board-stage {
-      position: relative;
-      padding: 15px 15px 16px;
-    }
-    .compass {
-      position: absolute;
-      font-size: 11px;
-      font-weight: 900;
-      color: rgba(255, 232, 180, 0.85);
-      pointer-events: none;
-      user-select: none;
-    }
+    .board-stage { position: relative; padding: 14px 15px 15px; }
+    .compass { position: absolute; font-size: 11px; font-weight: 900; color: rgba(255, 232, 180, 0.85); pointer-events: none; user-select: none; }
     .compass.n { top: 0; left: 50%; transform: translateX(-50%); }
     .compass.s { bottom: 0; left: 50%; transform: translateX(-50%); }
     .compass.w { left: 2px; top: 50%; transform: translateY(-50%); }
     .compass.e { right: 2px; top: 50%; transform: translateY(-50%); }
 
     .board-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border: 4.5px solid var(--wall);
-      border-radius: 14px;
-      background: var(--wall);
-      box-shadow: 0 18px 36px rgba(0,0,0,0.48), 0 0 0 1px rgba(255,255,255,0.12);
-      overflow: visible;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; border: 4.5px solid var(--wall);
+      border-radius: 14px; background: var(--wall);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.48), 0 0 0 1px rgba(255,255,255,0.12); overflow: visible;
     }
-    .grid {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      border-radius: 9px;
-      overflow: hidden;
-    }
-
+    .grid { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); border-radius: 9px; overflow: hidden; }
     .room-tab {
-      position: absolute;
-      z-index: 18;
-      background: #FFFDF7;
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1.8px solid var(--wall);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
-      pointer-events: none;
-      white-space: nowrap;
-      line-height: 1.25;
-      transition: background-color 0.16s ease;
+      position: absolute; z-index: 18; background: #FFFDF7; color: var(--ink); font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px; border: 1.8px solid var(--wall); box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+      pointer-events: none; white-space: nowrap; line-height: 1.25; transition: background-color 0.16s ease;
     }
     .room-tab.hl { background: #FFE082; }
 
-    /* Square Tiles */
     .tile {
-      position: relative;
-      padding: 0;
-      border-top: 1px solid rgba(27,22,34,0.14);
-      border-right: 1px solid rgba(27,22,34,0.14);
-      border-bottom: 1px solid rgba(27,22,34,0.14);
-      border-left: 1px solid rgba(27,22,34,0.14);
-      background: #F4EEE5;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-      outline: none;
-      user-select: none;
-      transition: filter 0.12s ease;
+      position: relative; padding: 0;
+      border: 1px solid rgba(27,22,34,0.14);
+      background: #F4EEE5; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      overflow: visible; outline: none; user-select: none; transition: filter 0.12s ease;
     }
     .tile:active { filter: brightness(0.95); }
     .tile.wt { border-top: 3.5px solid var(--wall); }
@@ -243,25 +128,24 @@
     .tile.wb { border-bottom: 3.5px solid var(--wall); }
     .tile.wl { border-left: 3.5px solid var(--wall); }
 
-    .room-hazine {
+    .room-hazine, .room-kral {
       background-color: #EDE4F6;
       background-image:
         repeating-linear-gradient(135deg, rgba(130,96,170,0.085) 0 10px, transparent 10px 20px),
         repeating-linear-gradient(45deg, rgba(130,96,170,0.06) 0 10px, transparent 10px 20px);
     }
-    .room-sergi {
+    .room-sergi, .room-bar {
       background-color: #F4E3D6;
       background-image:
         linear-gradient(rgba(165,112,78,0.10) 1px, transparent 1px),
         linear-gradient(90deg, rgba(165,112,78,0.10) 1px, transparent 1px);
       background-size: 18px 10px;
     }
-    .room-avlu {
+    .room-avlu, .room-spa {
       background-color: #DCECD5;
       background-image:
         radial-gradient(circle at 25% 32%, rgba(74,124,68,0.14) 0 2px, transparent 2.5px),
-        radial-gradient(circle at 72% 68%, rgba(74,124,68,0.14) 0 2px, transparent 2.5px),
-        radial-gradient(circle at 60% 25%, rgba(255,255,255,0.28) 0 1.5px, transparent 2px);
+        radial-gradient(circle at 72% 68%, rgba(74,124,68,0.14) 0 2px, transparent 2.5px);
       background-size: 28px 28px;
     }
     .room-giris {
@@ -273,468 +157,168 @@
         linear-gradient(-45deg, transparent 75%, rgba(72,108,128,0.08) 75%);
       background-size: 22px 22px;
     }
-
-    .door {
-      position: absolute;
-      background: #FFFDF7;
-      border-radius: 3px;
-      z-index: 12;
-      pointer-events: none;
+    .room-balkon {
+      background-color: #E3E5DC;
+      background-image:
+        linear-gradient(rgba(90,98,86,0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,98,86,0.11) 1px, transparent 1px);
+      background-size: 24px 16px;
     }
+
+    .door { position: absolute; background: #FFFDF7; border-radius: 3px; z-index: 12; pointer-events: none; }
     .door.v { width: 5px; height: 22px; top: 50%; transform: translateY(-50%); }
     .door.v.r { right: -4.5px; }
     .door.h { height: 5px; width: 22px; left: 50%; transform: translateX(-50%); }
     .door.h.b { bottom: -4.5px; }
 
-    .prop-img {
-      position: absolute;
-      width: 68%;
-      height: 68%;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 2;
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18));
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
+    .prop-img { position: absolute; width: 68%; height: 68%; object-fit: contain; pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.18)); transition: opacity 0.16s ease, transform 0.16s ease; }
     .prop-img.rug { width: 82%; height: 82%; }
     .prop-img.under { opacity: 0.30; transform: scale(0.84); }
     .prop-img.crossed { opacity: 0.36; transform: scale(0.88); }
 
-    /* Highlight Layers (NO re-mounting!) */
     .tile.hint-glow::after {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border: 3px solid var(--gold);
-      border-radius: 8px;
+      content: ''; position: absolute; inset: 3px; border: 3px solid var(--gold); border-radius: 8px;
       box-shadow: 0 0 0 3px rgba(244,196,78,0.35), inset 0 0 12px rgba(244,196,78,0.35);
-      pointer-events: none;
-      z-index: 15;
-      animation: hintPulse 1.1s ease-in-out infinite;
+      pointer-events: none; z-index: 15; animation: hintPulse 1.1s ease-in-out infinite;
     }
-    @keyframes hintPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
+    @keyframes hintPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
     .tile.conflict::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      border: 3px solid #DC2626;
-      border-radius: 7px;
-      background: rgba(220,38,38,0.18);
-      pointer-events: none;
-      z-index: 14;
+      content: ''; position: absolute; inset: 2px; border: 3px solid #DC2626; border-radius: 7px;
+      background: rgba(220,38,38,0.18); pointer-events: none; z-index: 14;
     }
-    .tile.win-room::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(220, 38, 38, 0.22);
-      z-index: 1;
-      pointer-events: none;
-    }
+    .tile.win-room::before { content: ''; position: absolute; inset: 0; background: rgba(220, 38, 38, 0.22); z-index: 1; pointer-events: none; }
 
-    /* Cross (X) Layer — crisp SVG so every platform renders identical clean X! */
-    .x-mark {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 7;
-      pointer-events: none;
-    }
-    .x-mark svg {
-      width: 38%;
-      height: 38%;
-      filter: drop-shadow(0 0 3px rgba(255,255,255,0.92));
-    }
+    .x-mark { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 7; pointer-events: none; }
+    .x-mark svg { width: 38%; height: 38%; filter: drop-shadow(0 0 3px rgba(255,255,255,0.92)); }
     .tile.has-auto-x .x-mark { display: flex; color: rgba(136, 19, 55, 0.56); }
     .tile.has-manual-x .x-mark { display: flex; color: #B91C1C; }
     .tile.has-manual-x .x-mark svg { width: 44%; height: 44%; }
     .tile.has-token .x-mark { display: none; }
 
-    /* Notes Layer */
-    .notes {
-      position: absolute;
-      top: 4px;
-      left: 5px;
-      display: flex;
-      gap: 3px;
-      z-index: 6;
-      pointer-events: none;
-    }
-    .note-chip {
-      font-size: 10px;
-      font-weight: 900;
-      color: #FFF;
-      padding: 0 4px;
-      border-radius: 4px;
-      line-height: 1.35;
-    }
+    .notes { position: absolute; top: 4px; left: 5px; display: flex; gap: 3px; z-index: 6; pointer-events: none; }
+    .note-chip { font-size: 10px; font-weight: 900; color: #FFF; padding: 0 4px; border-radius: 4px; line-height: 1.35; }
 
-    /* Placed Character Token — animated ONLY on explicit placement (.just-placed)! */
     .token {
-      position: relative;
-      z-index: 9;
-      width: 68%;
-      height: 68%;
-      border-radius: 50%;
-      padding: 3px;
-      background: var(--ring, #2563EB);
-      border: 2.5px solid var(--ink);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; z-index: 9; width: 68%; height: 68%; border-radius: 50%; padding: 3px;
+      background: var(--ring, #2563EB); border: 2.5px solid var(--ink); box-shadow: 0 4px 10px rgba(0,0,0,0.34);
+      display: flex; align-items: center; justify-content: center;
     }
-    .token.just-placed {
-      animation: popIn 0.16s cubic-bezier(.2,1.4,.4,1);
-    }
-    .token.killer {
-      background: #DC2626 !important;
-      box-shadow: 0 0 0 4px rgba(220,38,38,0.45), 0 8px 18px rgba(0,0,0,0.45);
-      transform: scale(1.06);
-    }
-    .token img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #FFF;
-      display: block;
-      pointer-events: none;
-    }
+    .token.just-placed { animation: popIn 0.16s cubic-bezier(.2,1.4,.4,1); }
+    .token.killer { background: #DC2626 !important; box-shadow: 0 0 0 4px rgba(220,38,38,0.45), 0 8px 18px rgba(0,0,0,0.45); transform: scale(1.06); }
+    .token img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1.5px solid #FFF; display: block; pointer-events: none; }
     .token-tag {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #FFE082;
-      font-size: 8.5px;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1.5px solid #FFF;
-      white-space: nowrap;
-      line-height: 1.25;
-      letter-spacing: 0.3px;
-      pointer-events: none;
+      position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #FFE082;
+      font-size: 8.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1.5px solid #FFF;
+      white-space: nowrap; line-height: 1.25; letter-spacing: 0.3px; pointer-events: none;
     }
-    .token-tag.victim {
-      background: #DC2626;
-      color: #FFF;
-      top: -9px;
-      bottom: auto;
-    }
-    .token-tag.killer-stamp {
-      background: #DC2626;
-      color: #FFF;
-      font-size: 9.5px;
-      padding: 1px 7px;
-      transform: translateX(-50%) rotate(-5deg);
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.65); opacity: 0.5; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    .token-tag.victim { background: #DC2626; color: #FFF; top: -9px; bottom: auto; }
+    .token-tag.killer-stamp { background: #DC2626; color: #FFF; font-size: 9.5px; padding: 1px 7px; transform: translateX(-50%) rotate(-5deg); }
+    @keyframes popIn { 0% { transform: scale(0.65); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
     .shake { animation: shake 0.32s ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
-    /* Toolbar */
-    .toolbar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
+    .toolbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .tool-btn {
-      position: relative;
-      height: 50px;
-      border-radius: 13px;
-      border: 1.5px solid var(--glass-b);
-      background: rgba(255,255,255,0.09);
-      color: #FFF5DE;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
+      position: relative; height: 48px; border-radius: 13px; border: 1.5px solid var(--glass-b);
+      background: rgba(255,255,255,0.09); color: #FFF5DE; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 800; cursor: pointer;
     }
     .tool-btn:active { transform: scale(0.95); }
-    .tool-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-    .tool-btn.active {
-      background: linear-gradient(180deg, #FFF7D6 0%, #FDE68A 100%);
-      color: var(--ink);
-      border-color: #1B1826;
-      box-shadow: 0 3px 0 #1B1826;
-    }
+    .tool-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-btn.active { background: linear-gradient(180deg, #FFF7D6 0%, #FDE68A 100%); color: var(--ink); border-color: #1B1826; box-shadow: 0 3px 0 #1B1826; }
     .hint-badge {
-      position: absolute;
-      top: -6px;
-      right: -4px;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 10.5px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--ink);
-      padding: 0 4px;
+      position: absolute; top: -6px; right: -4px; min-width: 19px; height: 19px; border-radius: 999px;
+      background: var(--gold); color: var(--ink); font-size: 10.5px; font-weight: 900; display: inline-flex;
+      align-items: center; justify-content: center; border: 1.5px solid var(--ink); padding: 0 4px;
     }
 
-    /* Roster Row — persistent DOM nodes, zero popping! */
-    .roster {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 2px;
-    }
+    .roster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 2px; }
     .suspect-card {
-      position: relative;
-      background: rgba(255,255,255,0.08);
-      border: 2px solid rgba(255,255,255,0.16);
-      border-radius: 14px;
-      padding: 6px 4px 5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      color: #FFF6E0;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      position: relative; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 6px 4px 5px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: #FFF6E0; cursor: pointer; transition: background-color 0.14s ease, border-color 0.14s ease;
     }
-    .suspect-card.active {
-      background: #FFFDF7;
-      color: var(--ink);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(244,196,78,0.42), 0 6px 14px rgba(0,0,0,0.28);
-    }
+    .suspect-card.active { background: #FFFDF7; color: var(--ink); border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,196,78,0.42), 0 6px 14px rgba(0,0,0,0.28); }
     .suspect-card.placed .av-ring::after {
-      content: '✓';
-      position: absolute;
-      right: -3px;
-      bottom: -2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #FFF;
-      font-size: 11px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #FFF;
+      content: '✓'; position: absolute; right: -3px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--green); color: #FFF; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF;
     }
-    .suspect-card.victim-card {
-      background: rgba(220,38,38,0.16);
-      border-color: rgba(248,113,113,0.55);
+    .suspect-card.victim-card { background: rgba(220,38,38,0.16); border-color: rgba(248,113,113,0.55); }
+    .suspect-card.victim-card.active { background: #FFF5F5; color: var(--ink); border-color: #DC2626; }
+    .suspect-card.flagged { border-color: #F43F5E; background: rgba(225,29,72,0.24); }
+    .suspect-card.flagged.active { background: #FFF1F2; color: var(--ink); border-color: #E11D48; }
+    .av-ring { position: relative; width: 46px; height: 46px; border-radius: 50%; padding: 2.5px; background: var(--ring, #2563EB); }
+    .av-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #FFF; display: block; pointer-events: none; }
+    .card-pill {
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #DC2626; color: #FFF;
+      font-size: 8px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1.5px solid #FFF;
+      letter-spacing: 0.4px; z-index: 4; pointer-events: none; white-space: nowrap;
     }
-    .suspect-card.victim-card.active {
-      background: #FFF5F5;
-      color: var(--ink);
-      border-color: #DC2626;
-    }
-    .av-ring {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: var(--ring, #2563EB);
-    }
-    .av-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #FFF;
-      display: block;
-      pointer-events: none;
-    }
-    .victim-pill {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #DC2626;
-      color: #FFF;
-      font-size: 8.5px;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1.5px solid #FFF;
-      letter-spacing: 0.4px;
-      z-index: 4;
-      pointer-events: none;
-    }
+    .card-pill.lie { background: #BE123C; }
     .s-name { font-size: 11.5px; font-weight: 900; line-height: 1; }
 
-    /* Clue Box */
     .clue-box {
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 11px 13px;
-      border: 2px solid #1B1826;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.28);
-      min-height: 82px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
+      background: var(--cream); color: var(--ink); border-radius: 16px; padding: 11px 13px; border: 2px solid #1B1826;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.28); min-height: 82px; display: flex; flex-direction: column; justify-content: center; gap: 5px;
     }
-    .clue-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .clue-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .clue-who { font-size: 13px; font-weight: 900; color: var(--ink); }
     .clue-role { font-size: 11px; font-weight: 700; color: #675F74; }
-    .clue-badge {
-      background: #310C18;
-      color: #FFE082;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .clue-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .clue-badge { background: #310C18; color: #FFE082; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .clue-badge.v { background: #DC2626; color: #FFF; }
-    .clue-quote { font-size: 14px; font-weight: 700; line-height: 1.32; color: var(--ink); }
-    .clue-quote mark {
-      background: #FFE588;
-      color: #1B1826;
-      padding: 0 4px;
-      border-radius: 5px;
-      font-weight: 900;
+    .lie-btn {
+      display: none; background: #FFF; color: #BE123C; border: 1.8px solid #E11D48; border-radius: 999px;
+      padding: 2px 9px; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
     }
-    .feedback {
-      font-size: 12px;
-      font-weight: 800;
-      color: #B91C1C;
-      background: #FEE2E2;
-      border: 1.5px solid #FCA5A5;
-      border-radius: 10px;
-      padding: 6px 10px;
-      text-align: center;
-      display: none;
-    }
+    .lie-btn.show { display: inline-flex; align-items: center; gap: 3px; }
+    .lie-btn.flagged { background: #BE123C; color: #FFF; }
+    .clue-quote { font-size: 13.8px; font-weight: 700; line-height: 1.32; color: var(--ink); }
+    .clue-quote mark { background: #FFE588; color: #1B1826; padding: 0 4px; border-radius: 5px; font-weight: 900; }
+    .feedback { font-size: 12px; font-weight: 800; color: #B91C1C; background: #FEE2E2; border: 1.5px solid #FCA5A5; border-radius: 10px; padding: 6px 10px; text-align: center; display: none; }
     .feedback.show { display: block; }
-    .feedback.info {
-      color: #78350F;
-      background: #FEF3C7;
-      border-color: #FCD34D;
-    }
+    .feedback.info { color: #78350F; background: #FEF3C7; border-color: #FCD34D; }
 
-    /* Check Button */
     .check-btn {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 2px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.68);
-      font-size: 15.5px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.68); font-size: 15.5px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
     }
-    .check-btn.ready {
-      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
-      color: var(--ink);
-      border-color: var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
-    }
+    .check-btn.ready { background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%); color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
     .check-btn.ready:active { transform: translateY(2px); }
 
-    /* Win Card */
     .win-card {
-      background: var(--cream);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      border-radius: 20px;
-      padding: 16px 15px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 9px;
+      background: var(--cream); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 20px;
+      padding: 16px 15px; box-shadow: 0 12px 28px rgba(0,0,0,0.42); display: none; flex-direction: column;
+      align-items: center; text-align: center; gap: 9px;
     }
     .win-card.show { display: flex; }
-    .rank-pill {
-      background: #15803D;
-      color: #FFF;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .win-title { font-size: 22px; font-weight: 900; line-height: 1.15; }
+    .rank-pill { background: #15803D; color: #FFF; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 4px 12px; border-radius: 999px; }
+    .win-title { font-size: 21px; font-weight: 900; line-height: 1.15; }
     .win-sub { font-size: 12.8px; color: #4E495E; font-weight: 700; line-height: 1.38; }
-    .cta-panel {
-      width: 100%;
-      background: #310C18;
-      color: #FFFDF7;
-      border-radius: 15px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 2px;
+    .next-case-btn {
+      width: 100%; background: linear-gradient(180deg, #E11D48 0%, #9F1239 100%); color: #FFF; border: 2px solid var(--ink);
+      border-radius: 13px; padding: 12px 14px; font-size: 14.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 var(--ink);
     }
+    .cta-panel { width: 100%; background: #310C18; color: #FFFDF7; border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .cta-panel b { font-size: 14.5px; color: #FFE082; }
     .cta-panel span { font-size: 12px; color: #EADCE0; font-weight: 600; }
     .btn-store {
-      display: block;
-      width: 100%;
-      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 16px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--ink);
-      box-shadow: 0 4px 0 #1B1826;
+      display: block; width: 100%; background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%); color: var(--ink);
+      text-decoration: none; font-weight: 900; font-size: 15.5px; padding: 13px 16px; border-radius: 12px;
+      border: 2px solid var(--ink); box-shadow: 0 4px 0 #1B1826;
     }
     .win-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-sec {
-      background: #FFF;
-      color: var(--ink);
-      border: 2px solid #D0C5B2;
-      border-radius: 11px;
-      padding: 10px 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none;
+      background: #FFF; color: var(--ink); border: 2px solid #D0C5B2; border-radius: 11px; padding: 10px 8px;
+      font-size: 12.2px; font-weight: 800; cursor: pointer;
     }
+    .btn-wa { background: #ECFDF5; border-color: #16A34A; color: #166534; }
 
     .seo-foot {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      font-size: 11.5px;
-      color: rgba(255,244,220,0.84);
-      text-align: center;
-      line-height: 1.55;
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14); font-size: 11.5px; color: rgba(255,244,220,0.84); text-align: center; line-height: 1.55;
     }
     .seo-foot a { color: #FFE082; text-decoration: none; font-weight: 800; }
   </style>
@@ -744,17 +328,23 @@
     <header class="topbar">
       <div class="title-wrap">
         <a class="icon-btn" href="../" aria-label="Ana sayfa">‹</a>
-        <span class="case-title">Taç Vitrinindeki İz</span>
-        <span class="case-pill">4×4</span>
+        <span class="case-title" id="caseTitle">Taç Vitrinindeki İz</span>
+        <span class="case-pill" id="casePill">4×4</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
+      <div style="display:flex;align-items:center;gap:5px;">
         <div class="timer-pill"><span class="rec-dot"></span><span id="timerTxt">00:00</span></div>
+        <button class="icon-btn" id="sfxBtn" type="button" title="Sesler" aria-label="Sesleri aç veya kapat">🔊</button>
         <button class="icon-btn" id="resetBtn" type="button" title="Sıfırla" aria-label="Sıfırla">↺</button>
       </div>
     </header>
 
+    <div class="case-tabs" role="tablist" aria-label="Mini Vakalar">
+      <button class="case-tab active" data-case="0" type="button" role="tab">1. Taç Vitrini <span class="done-dot" id="done0"></span></button>
+      <button class="case-tab" data-case="1" type="button" role="tab">2. Kar Oteli · 1 Yalancı <span class="done-dot" id="done1"></span></button>
+    </div>
+
     <div class="rule-bar">
-      <span class="rule-strip">Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b></span>
+      <span class="rule-strip" id="ruleStrip">Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b></span>
       <button class="autox-btn" id="autoXBtn" type="button" aria-pressed="true">Oto-× Açık</button>
     </div>
 
@@ -763,12 +353,8 @@
       <span class="compass s">G</span>
       <span class="compass w">B</span>
       <span class="compass e">D</span>
-
       <div class="board-frame" id="boardFrame">
-        <div class="room-tab" id="tab-hazine" style="left:9%; top:-11px;">Hazine Odası</div>
-        <div class="room-tab" id="tab-sergi"  style="right:9%; top:-11px;">Sergi Koridoru</div>
-        <div class="room-tab" id="tab-avlu"   style="left:16%; bottom:-11px;">İç Avlu</div>
-        <div class="room-tab" id="tab-giris"  style="right:14%; bottom:-11px;">Giriş Holü</div>
+        <div id="roomTabsLayer"></div>
         <div class="grid" id="grid"></div>
       </div>
     </section>
@@ -805,7 +391,10 @@
           <span class="clue-who" id="clueWho">Elif Yılmaz</span>
           <span class="clue-role" id="clueRole"> · K · İç Mimar</span>
         </div>
-        <span class="clue-badge" id="clueBadge">Sorgu (1)</span>
+        <div class="clue-actions">
+          <button class="lie-btn" id="lieBtn" type="button">⚑ Yalan?</button>
+          <span class="clue-badge" id="clueBadge">Sorgu (1)</span>
+        </div>
       </div>
       <div class="clue-quote" id="clueQuote"></div>
     </div>
@@ -815,117 +404,239 @@
     <button class="check-btn" id="checkBtn" type="button">✓ Kontrol Et (0/3)</button>
 
     <section class="win-card" id="winCard">
-      <div class="rank-pill">DEDEKTİF · VAKA ÇÖZÜLDÜ</div>
+      <div class="rank-pill" id="rankPill">DEDEKTİF · VAKA ÇÖZÜLDÜ</div>
       <div class="win-title" id="winTitle">Katil Kerem yakalandı!</div>
-      <div class="win-sub">Hazine Odası’nda Deniz Kaya ile aynı odada yalnız kalan kişi Kerem Demir’di.</div>
+      <div class="win-sub" id="winSub">Hazine Odası’nda Deniz Kaya ile aynı odada yalnız kalan kişi Kerem Demir’di.</div>
+      <button class="next-case-btn" id="nextCaseBtn" type="button">Sıradaki Vaka: 1 Yalancı Tanık →</button>
       <div class="cta-panel">
         <b>Oyunda 200+ Farklı Vaka Var!</b>
         <span>6×6 &amp; 7×7 haritalar · Yalancı tanıklar · 2 Kişilik Co-op · İnternetsiz</span>
-        <a class="btn-store" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz İndir (iOS &amp; Android)</a>
+        <a class="btn-store" id="storeBtn" href="https://svgcreativestudio.com/acikdosya/app/?src=web_case">Ücretsiz İndir (iOS &amp; Android)</a>
       </div>
       <div class="win-actions">
-        <button class="btn-sec" id="shareBtn" type="button">Arkadaşına gönder</button>
+        <a class="btn-sec btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp Meydan Oku</a>
         <button class="btn-sec" id="replayBtn" type="button">Tekrar oyna</button>
       </div>
     </section>
 
     <footer class="seo-foot">
-      Gerçek mobil oyundaki <b>Polisiye Sudoku</b> tahtasının 4×4 mini denemesidir · @acikdosyaoyunu<br />
+      Gerçek mobil oyundaki <b>Polisiye Sudoku</b> tahtasının 2 mini denemesi · @acikdosyaoyunu<br />
       <a href="../murdoku-benzeri-oyunlar/">Benzer Oyunlar</a> ·
-      <a href="../katil-kim-oyunu/">2 Kişilik &amp; Parti</a> ·
-      <a href="../polisiye-sudoku-nedir/">Nasıl Oynanır?</a>
+      <a href="../2-kisilik-mobil-oyunlar/">2 Kişilik Oyun</a> ·
+      <a href="../arkadaslarla-oynanacak-oyunlar/">Parti Modu</a>
     </footer>
   </main>
 
   <script>
-    // Authentic in-world witness statements matching real Açık Dosya: Polisiye Sudoku tone
-    const CHARS = {
-      deniz: {
-        id: 'deniz', name: 'Deniz', full: 'Deniz Kaya', initial: 'D',
-        role: 'K · Küratör', ring: '#DC2626', img: './assets/c14.png',
-        locked: true, badge: 'MAKTUL',
-        quote: '“O sırada <mark>Hazine Odası’ndaydım</mark>. <mark>Taç vitrininin</mark> hemen doğusundaydım.”',
+    const CASES = [
+      {
+        id: 'tac_vitrini',
+        title: 'Taç Vitrinindeki İz',
+        pill: '4×4',
+        liarMode: false,
+        ruleHtml: 'Her satır ve sütunda <b>1 kişi</b> · Maktulle aynı odada kalan <b>katil</b>',
+        killerId: 'kerem',
+        winRoom: 'hazine',
+        winSub: 'Hazine Odası’nda Deniz Kaya ile aynı odada yalnız kalan kişi Kerem Demir’di.',
+        lockedTile: '0,1',
+        lockedChar: 'deniz',
+        defaultSelected: 'elif',
+        suspectOrder: ['elif', 'selda', 'kerem'],
+        rosterOrder: ['deniz', 'elif', 'selda', 'kerem'],
+        roomTabs: [
+          { id: 'hazine', text: 'Hazine Odası', style: 'left:9%; top:-11px;' },
+          { id: 'sergi',  text: 'Sergi Koridoru', style: 'right:9%; top:-11px;' },
+          { id: 'avlu',   text: 'İç Avlu', style: 'left:16%; bottom:-11px;' },
+          { id: 'giris',  text: 'Giriş Holü', style: 'right:14%; bottom:-11px;' },
+        ],
+        rooms: {
+          '0,0': 'hazine', '0,1': 'hazine', '1,0': 'hazine',
+          '0,2': 'sergi',  '0,3': 'sergi',  '1,1': 'sergi', '1,2': 'sergi', '1,3': 'sergi',
+          '2,0': 'avlu',   '2,1': 'avlu',   '3,0': 'avlu',  '3,1': 'avlu',
+          '2,2': 'giris',  '2,3': 'giris',  '3,2': 'giris', '3,3': 'giris',
+        },
+        props: {
+          '0,0': { src: './assets/crown.png',    alt: 'Taç vitrini' },
+          '0,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
+          '1,1': { src: './assets/screen.png',   alt: 'Paravan' },
+          '1,3': { src: './assets/rope.png',     alt: 'Kırmızı şerit' },
+          '2,0': { src: './assets/fountain.png', alt: 'Taş çeşme' },
+          '2,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
+          '3,0': { src: './assets/plant.png',    alt: 'Saksı bitkisi' },
+          '3,2': { src: './assets/armchair.png', alt: 'Kırmızı koltuk' },
+          '3,3': { src: './assets/coatrack.png', alt: 'Vestiyer' },
+        },
+        doors: {
+          '0,1': [{ side: 'r', dir: 'v' }],
+          '1,0': [{ side: 'b', dir: 'h' }],
+          '1,2': [{ side: 'b', dir: 'h' }],
+          '2,1': [{ side: 'r', dir: 'v' }],
+        },
+        chars: {
+          deniz: {
+            id: 'deniz', name: 'Deniz', full: 'Deniz Kaya', initial: 'D',
+            role: 'K · Küratör', ring: '#DC2626', img: './assets/c14.png', locked: true, badge: 'MAKTUL',
+            quote: '“O sırada <mark>Hazine Odası’ndaydım</mark>. <mark>Taç vitrininin</mark> hemen doğusundaydım.”',
+          },
+          elif: {
+            id: 'elif', name: 'Elif', full: 'Elif Yılmaz', initial: 'E',
+            role: 'K · İç Mimar', ring: '#EC4899', img: './assets/c15.png', answer: '3,2', badge: 'Sorgu (1)',
+            wrongMsg: 'Elif’in ifadesine bak: Kırmızı koltukta oturuyordu!',
+            quote: '“<mark>Kırmızı koltukta</mark> oturan tek kişi bendim. <mark>Vestiyer</mark> hemen doğudaydı.”',
+          },
+          selda: {
+            id: 'selda', name: 'Selda', full: 'Selda Arslan', initial: 'S',
+            role: 'K · Avukat', ring: '#2563EB', img: './assets/c27.png', answer: '2,3', badge: 'Sorgu (2)',
+            wrongMsg: 'Selda’nın ifadesine bak: Kırmızı kilimin üzerindeydi!',
+            quote: '“<mark>Kırmızı kilimin</mark> üzerinde duran tek kişi bendim. Elif Yılmaz benden <mark>güneybatıdaydı</mark>.”',
+          },
+          kerem: {
+            id: 'kerem', name: 'Kerem', full: 'Kerem Demir', initial: 'K',
+            role: 'E · Yazar', ring: '#D97706', img: './assets/c25.png', answer: '1,0', badge: 'Sorgu (3)',
+            wrongMsg: 'Kerem’in ifadesine bak: Paravanın batısı ve taş çeşmenin kuzeyi!',
+            quote: '“Bir <mark>paravanın hemen batısındaydım</mark>. <mark>Taş çeşme</mark> ise tam güneyimdeydi.”',
+          },
+        },
       },
-      elif: {
-        id: 'elif', name: 'Elif', full: 'Elif Yılmaz', initial: 'E',
-        role: 'K · İç Mimar', ring: '#EC4899', img: './assets/c15.png',
-        locked: false, answer: '3,2', badge: 'Sorgu (1)',
-        quote: '“<mark>Kırmızı koltukta</mark> oturan tek kişi bendim. <mark>Vestiyer</mark> hemen doğudaydı.”',
+      {
+        id: 'kar_oteli_yalanci',
+        title: 'Kar Oteli',
+        pill: '1 YALANCI',
+        liarMode: true,
+        liarId: 'kerem',
+        ruleHtml: '<b>1 kişi yalan söylüyor!</b> Çelişen ifadeyi <b>⚑ Yalan?</b> ile işaretle',
+        killerId: 'kerem',
+        winRoom: 'kral',
+        winSub: 'Balkon zaten doluydu! Yalan söyleyen Kerem, Kral Dairesi’nde Aslı’yla yalnız kaldı.',
+        lockedTile: '0,3',
+        lockedChar: 'asli',
+        defaultSelected: 'tolga',
+        suspectOrder: ['tolga', 'murat', 'kerem'],
+        rosterOrder: ['asli', 'tolga', 'murat', 'kerem'],
+        roomTabs: [
+          { id: 'balkon', text: 'Balkon', style: 'left:5%; top:-11px;' },
+          { id: 'kral',   text: 'Kral Dairesi', style: 'right:12%; top:-11px;' },
+          { id: 'spa',    text: 'Spa Koridoru', style: 'left:12%; bottom:-11px;' },
+          { id: 'bar',    text: 'Bar Salonu', style: 'right:14%; bottom:-11px;' },
+        ],
+        rooms: {
+          '0,0': 'balkon', '1,0': 'balkon',
+          '0,1': 'kral',   '0,2': 'kral', '0,3': 'kral', '1,1': 'kral', '1,2': 'kral', '1,3': 'kral',
+          '2,0': 'spa',    '2,1': 'spa',  '3,0': 'spa',  '3,1': 'spa',
+          '2,2': 'bar',    '2,3': 'bar',  '3,2': 'bar',  '3,3': 'bar',
+        },
+        props: {
+          '0,1': { src: './assets/mirror.png',   alt: 'Ayna' },
+          '1,2': { src: './assets/coatrack.png', alt: 'Vestiyer' },
+          '1,3': { src: './assets/kiosk.png',    alt: 'Bilgi dolabı' },
+          '2,0': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
+          '2,2': { src: './assets/lamp.png',     alt: 'Masa lambası' },
+          '2,3': { src: './assets/bar.png',      alt: 'Bar tezgahı' },
+          '3,1': { src: './assets/painting.png', alt: 'Tablo' },
+        },
+        doors: {
+          '0,0': [{ side: 'r', dir: 'v' }],
+          '1,1': [{ side: 'b', dir: 'h' }],
+          '1,2': [{ side: 'b', dir: 'h' }],
+          '2,1': [{ side: 'r', dir: 'v' }],
+        },
+        chars: {
+          asli: {
+            id: 'asli', name: 'Aslı', full: 'Aslı Vural', initial: 'A',
+            role: 'K · Gazeteci', ring: '#DC2626', img: './assets/c01.png', locked: true, badge: 'MAKTUL',
+            quote: '“O sırada <mark>Kral Dairesi’ndeydim</mark>. <mark>Bar tezgahı</mark> benden güneydeydi.”',
+          },
+          tolga: {
+            id: 'tolga', name: 'Tolga', full: 'Tolga Eren', initial: 'T',
+            role: 'E · Doktor', ring: '#0D9488', img: './assets/c23.png', answer: '2,0', badge: 'Sorgu (1)',
+            wrongMsg: 'Tolga’nın ifadesine bak: Kırmızı kilimin üzerindeydi!',
+            quote: '“<mark>Kırmızı kilimin</mark> üzerinde duran tek kişi bendim.”',
+          },
+          murat: {
+            id: 'murat', name: 'Murat', full: 'Murat Can', initial: 'M',
+            role: 'E · Mimar', ring: '#2563EB', img: './assets/c09.png', answer: '3,2', badge: 'Sorgu (2)',
+            wrongMsg: 'Murat’ın ifadesine bak: Masa lambasının hemen güneyindeydi!',
+            quote: '“Bir <mark>masa lambasının hemen güneyindeydim</mark>. <mark>Bar Salonu’ndaydım</mark>.”',
+          },
+          kerem: {
+            id: 'kerem', name: 'Kerem', full: 'Kerem Arslan', initial: 'K',
+            role: 'E · Yazar', ring: '#D97706', img: './assets/c25.png', answer: '1,1', badge: 'Sorgu (3)',
+            wrongMsg: 'Tolga ve Murat doğruyu söylüyor; Kerem için boş tek kare Kral Dairesi’nde!',
+            quote: '“Olay anında <mark>Balkon’daydım</mark>, dışarı çıkıp hava aldım.”',
+          },
+        },
       },
-      selda: {
-        id: 'selda', name: 'Selda', full: 'Selda Arslan', initial: 'S',
-        role: 'K · Avukat', ring: '#2563EB', img: './assets/c27.png',
-        locked: false, answer: '2,3', badge: 'Sorgu (2)',
-        quote: '“<mark>Kırmızı kilimin</mark> üzerinde duran tek kişi bendim. Elif Yılmaz benden <mark>güneybatıdaydı</mark>.”',
-      },
-      kerem: {
-        id: 'kerem', name: 'Kerem', full: 'Kerem Demir', initial: 'K',
-        role: 'E · Yazar', ring: '#D97706', img: './assets/c25.png',
-        locked: false, answer: '1,0', badge: 'Sorgu (3)',
-        quote: '“Bir <mark>paravanın hemen batısındaydım</mark>. <mark>Taş çeşme</mark> ise tam güneyimdeydi.”',
-      },
-    };
-    const SUSPECT_ORDER = ['elif', 'selda', 'kerem'];
-    const ROSTER_ORDER = ['deniz', 'elif', 'selda', 'kerem'];
+    ];
 
-    const ROOM_MAP = {
-      '0,0': 'hazine', '0,1': 'hazine', '1,0': 'hazine',
-      '0,2': 'sergi',  '0,3': 'sergi',  '1,1': 'sergi', '1,2': 'sergi', '1,3': 'sergi',
-      '2,0': 'avlu',   '2,1': 'avlu',   '3,0': 'avlu',  '3,1': 'avlu',
-      '2,2': 'giris',  '2,3': 'giris',  '3,2': 'giris', '3,3': 'giris',
-    };
+    const solvedSet = new Set();
+    let activeCaseIdx = 0;
+    let sfxOn = true;
+    let audioCtx = null;
+    const sentEvents = new Set();
 
-    const PROPS = {
-      '0,0': { src: './assets/crown.png',    alt: 'Taç vitrini' },
-      '0,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
-      '1,1': { src: './assets/screen.png',   alt: 'Paravan' },
-      '1,3': { src: './assets/rope.png',     alt: 'Kırmızı şerit' },
-      '2,0': { src: './assets/fountain.png', alt: 'Taş çeşme' },
-      '2,3': { src: './assets/rug.png',      alt: 'Kırmızı kilim', rug: true },
-      '3,0': { src: './assets/plant.png',    alt: 'Saksı bitkisi' },
-      '3,2': { src: './assets/armchair.png', alt: 'Kırmızı koltuk' },
-      '3,3': { src: './assets/coatrack.png', alt: 'Vestiyer' },
-    };
-
-    const DOORS = {
-      '0,1': [{ side: 'r', dir: 'v' }],
-      '1,0': [{ side: 'b', dir: 'h' }],
-      '1,2': [{ side: 'b', dir: 'h' }],
-      '2,1': [{ side: 'r', dir: 'v' }],
-    };
-
-    let state = freshState();
-    function freshState() {
-      return {
-        tool: 'place',
-        selected: 'elif',
-        autoX: true,
-        placed: { '0,1': 'deniz' },
-        manualCrosses: new Set(),
-        notes: {},
-        hintsLeft: 2,
-        hintTile: null,
-        solved: false,
-        startTs: null,
-        elapsedSec: 0,
-        timerId: null,
-      };
+    // Privacy-safe server-side event beacon -> Cloudflare Workers Logs
+    function track(name, extra = {}) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const payload = JSON.stringify({
+        name,
+        case_id: CASES[activeCaseIdx].id,
+        src: urlParams.get('src') || 'direct',
+        ...extra,
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/acikdosya/evt', new Blob([payload], { type: 'application/json' }));
+        } else {
+          fetch('/acikdosya/evt', { method: 'POST', body: payload, headers: { 'Content-Type': 'application/json' }, keepalive: true }).catch(() => {});
+        }
+      } catch {}
     }
 
-    // Persistent DOM caches (eliminates flickering & MAKTUL re-popping!)
-    const tileEls = {};
-    const propEls = {};
-    const noteEls = {};
-    const tokenEls = {}; // charId -> persistent token node
-    const tokenLoc = {}; // charId -> current tile key
-    const cardEls = {};
+    // Synthesized Web Audio SFX (0 KB download, muted-safe)
+    function playTone(freq, endFreq, dur, type = 'triangle', gainPeak = 0.08, delay = 0) {
+      if (!sfxOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t0 = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainPeak, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      } catch {}
+    }
+    const sfx = {
+      place: () => playTone(380, 560, 0.09, 'triangle', 0.08),
+      cross: () => playTone(260, 180, 0.05, 'sine', 0.05),
+      tap:   () => playTone(520, 480, 0.035, 'sine', 0.03),
+      err:   () => { playTone(180, 125, 0.11, 'sawtooth', 0.045); playTone(150, 105, 0.12, 'sawtooth', 0.04, 0.09); },
+      flag:  () => playTone(580, 860, 0.12, 'triangle', 0.07),
+      win:   () => { playTone(160, 75, 0.18, 'triangle', 0.13); playTone(523, 523, 0.18, 'sine', 0.07, 0.08); playTone(659, 659, 0.22, 'sine', 0.07, 0.16); playTone(784, 784, 0.34, 'sine', 0.08, 0.24); },
+    };
+
+    let state = null;
+    let tileEls = {};
+    let propEls = {};
+    let noteEls = {};
+    let tokenEls = {};
+    let tokenLoc = {};
+    let cardEls = {};
 
     const gridEl = document.getElementById('grid');
+    const roomTabsLayer = document.getElementById('roomTabsLayer');
     const rosterEl = document.getElementById('roster');
     const clueBox = document.getElementById('clueBox');
     const clueWho = document.getElementById('clueWho');
     const clueRole = document.getElementById('clueRole');
     const clueBadge = document.getElementById('clueBadge');
+    const lieBtn = document.getElementById('lieBtn');
     const clueQuote = document.getElementById('clueQuote');
     const feedbackEl = document.getElementById('feedback');
     const checkBtn = document.getElementById('checkBtn');
@@ -935,19 +646,39 @@
     const timerTxt = document.getElementById('timerTxt');
     const winCard = document.getElementById('winCard');
     const boardFrame = document.getElementById('boardFrame');
+    const nextCaseBtn = document.getElementById('nextCaseBtn');
+    const sfxBtn = document.getElementById('sfxBtn');
 
-    function buildTokenEl(charId) {
-      const ch = CHARS[charId];
+    function curCase() { return CASES[activeCaseIdx]; }
+
+    function freshState(caseIdx) {
+      const c = CASES[caseIdx];
+      return {
+        tool: 'place',
+        selected: c.defaultSelected,
+        autoX: true,
+        placed: { [c.lockedTile]: c.lockedChar },
+        manualCrosses: new Set(),
+        flaggedLiar: null,
+        notes: {},
+        hintsLeft: 2,
+        hintTile: null,
+        solved: false,
+        started: false,
+        startTs: null,
+        elapsedSec: 0,
+        timerId: null,
+      };
+    }
+
+    function buildTokenEl(ch) {
       const tk = document.createElement('div');
       tk.className = 'token';
-      tk.dataset.char = charId;
+      tk.dataset.char = ch.id;
       tk.style.setProperty('--ring', ch.ring);
-
       const av = document.createElement('img');
-      av.src = ch.img;
-      av.alt = ch.name;
+      av.src = ch.img; av.alt = ch.name;
       tk.appendChild(av);
-
       if (ch.locked) {
         const vt = document.createElement('span');
         vt.className = 'token-tag victim';
@@ -961,47 +692,61 @@
       return tk;
     }
 
-    function initDOM() {
+    function buildCaseDOM() {
+      const c = curCase();
+      document.getElementById('caseTitle').textContent = c.title;
+      const pill = document.getElementById('casePill');
+      pill.textContent = c.pill;
+      pill.classList.toggle('liar', c.liarMode);
+      document.getElementById('ruleStrip').innerHTML = c.ruleHtml;
+
+      document.querySelectorAll('.case-tab').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.case) === activeCaseIdx);
+      });
+
+      roomTabsLayer.innerHTML = '';
+      c.roomTabs.forEach(rt => {
+        const d = document.createElement('div');
+        d.className = 'room-tab';
+        d.id = `tab-${rt.id}`;
+        d.style.cssText = rt.style;
+        d.textContent = rt.text;
+        roomTabsLayer.appendChild(d);
+      });
+
+      tileEls = {}; propEls = {}; noteEls = {}; tokenEls = {}; tokenLoc = {}; cardEls = {};
       gridEl.innerHTML = '';
       for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          const key = `${r},${c}`;
-          const room = ROOM_MAP[key];
+        for (let col = 0; col < 4; col++) {
+          const key = `${r},${col}`;
+          const room = c.rooms[key];
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `tile room-${room}`;
           btn.dataset.key = key;
-          btn.setAttribute('aria-label', `${room} ${r + 1}. satır ${c + 1}. sütun`);
-          if (r === 0 || ROOM_MAP[`${r - 1},${c}`] !== room) btn.classList.add('wt');
-          if (c === 3 || ROOM_MAP[`${r},${c + 1}`] !== room) btn.classList.add('wr');
-          if (r === 3 || ROOM_MAP[`${r + 1},${c}`] !== room) btn.classList.add('wb');
-          if (c === 0 || ROOM_MAP[`${r},${c - 1}`] !== room) btn.classList.add('wl');
+          btn.setAttribute('aria-label', `${room} ${r + 1}. satır ${col + 1}. sütun`);
+          if (r === 0 || c.rooms[`${r - 1},${col}`] !== room) btn.classList.add('wt');
+          if (col === 3 || c.rooms[`${r},${col + 1}`] !== room) btn.classList.add('wr');
+          if (r === 3 || c.rooms[`${r + 1},${col}`] !== room) btn.classList.add('wb');
+          if (col === 0 || c.rooms[`${r},${col - 1}`] !== room) btn.classList.add('wl');
 
-          if (DOORS[key]) {
-            DOORS[key].forEach(d => {
+          if (c.doors[key]) {
+            c.doors[key].forEach(d => {
               const dr = document.createElement('span');
               dr.className = `door ${d.dir} ${d.side}`;
               btn.appendChild(dr);
             });
           }
-
-          if (PROPS[key]) {
-            const p = PROPS[key];
+          if (c.props[key]) {
+            const p = c.props[key];
             const img = document.createElement('img');
-            img.src = p.src;
-            img.alt = p.alt;
+            img.src = p.src; img.alt = p.alt;
             img.className = 'prop-img' + (p.rug ? ' rug' : '');
             btn.appendChild(img);
             propEls[key] = img;
           }
-
-          const nWrap = document.createElement('div');
-          nWrap.className = 'notes';
-          btn.appendChild(nWrap);
-          noteEls[key] = nWrap;
-
-          const xWrap = document.createElement('span');
-          xWrap.className = 'x-mark';
+          const nWrap = document.createElement('div'); nWrap.className = 'notes'; btn.appendChild(nWrap); noteEls[key] = nWrap;
+          const xWrap = document.createElement('span'); xWrap.className = 'x-mark';
           xWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 5 19 19"/><path d="M19 5 5 19"/></svg>';
           btn.appendChild(xWrap);
 
@@ -1012,9 +757,9 @@
       }
 
       rosterEl.innerHTML = '';
-      ROSTER_ORDER.forEach(id => {
-        const ch = CHARS[id];
-        tokenEls[id] = buildTokenEl(id);
+      c.rosterOrder.forEach(id => {
+        const ch = c.chars[id];
+        tokenEls[id] = buildTokenEl(ch);
         tokenLoc[id] = null;
 
         const card = document.createElement('button');
@@ -1023,26 +768,21 @@
         card.dataset.id = id;
         card.style.setProperty('--ring', ch.ring);
 
-        if (ch.locked) {
-          const vp = document.createElement('span');
-          vp.className = 'victim-pill';
-          vp.textContent = 'MAKTUL';
-          card.appendChild(vp);
-        }
-        const ring = document.createElement('div');
-        ring.className = 'av-ring';
-        const img = document.createElement('img');
-        img.src = ch.img;
-        img.alt = ch.name;
-        ring.appendChild(img);
-        card.appendChild(ring);
+        const cp = document.createElement('span');
+        cp.className = 'card-pill';
+        cp.style.display = ch.locked ? 'inline-block' : 'none';
+        cp.textContent = ch.locked ? 'MAKTUL' : '';
+        card.appendChild(cp);
 
-        const nm = document.createElement('span');
-        nm.className = 's-name';
-        nm.textContent = ch.name;
+        const ring = document.createElement('div'); ring.className = 'av-ring';
+        const img = document.createElement('img'); img.src = ch.img; img.alt = ch.name;
+        ring.appendChild(img); card.appendChild(ring);
+
+        const nm = document.createElement('span'); nm.className = 's-name'; nm.textContent = ch.name;
         card.appendChild(nm);
 
         card.addEventListener('click', () => {
+          sfx.tap();
           state.selected = id;
           if (state.tool !== 'place' && !ch.locked) setTool('place');
           showFeedback('');
@@ -1054,6 +794,11 @@
     }
 
     function startTimer() {
+      if (!state.started) {
+        state.started = true;
+        const ek = `start_${curCase().id}`;
+        if (!sentEvents.has(ek)) { sentEvents.add(ek); track('oyna_start'); }
+      }
       if (state.timerId || state.solved) return;
       state.startTs = Date.now();
       state.timerId = setInterval(() => {
@@ -1063,7 +808,7 @@
         timerTxt.textContent = `${m}:${s}`;
       }, 250);
     }
-    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+    function stopTimer() { if (state && state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
 
     function showFeedback(msg, isInfo = false) {
       if (!msg) { feedbackEl.className = 'feedback'; feedbackEl.textContent = ''; return; }
@@ -1095,8 +840,7 @@
       for (const key of Object.keys(state.placed)) {
         const [pr, pc] = key.split(',').map(Number);
         for (let i = 0; i < 4; i++) {
-          const rk = `${pr},${i}`;
-          const ck = `${i},${pc}`;
+          const rk = `${pr},${i}`, ck = `${i},${pc}`;
           if (!state.placed[rk]) auto.add(rk);
           if (!state.placed[ck]) auto.add(ck);
         }
@@ -1105,15 +849,14 @@
     }
 
     function syncUI(animateCharId = null) {
+      const c = curCase();
       const conflicts = getConflicts();
       const autoCross = getAutoCrossSet();
 
-      // Move / attach tokens in place WITHOUT destroying existing DOM nodes!
-      ROSTER_ORDER.forEach(id => {
+      c.rosterOrder.forEach(id => {
         const targetKey = findCharTile(id);
         const tk = tokenEls[id];
         const prevKey = tokenLoc[id];
-
         if (!targetKey) {
           if (tk.parentNode) tk.parentNode.removeChild(tk);
           tokenLoc[id] = null;
@@ -1128,39 +871,35 @@
             tk.classList.remove('just-placed');
           }
         }
-
-        const isKiller = state.solved && id === 'kerem';
+        const isKiller = state.solved && id === c.killerId;
         tk.classList.toggle('killer', isKiller);
         const nmTag = tk.querySelector('.name-tag');
         if (nmTag) {
-          nmTag.textContent = isKiller ? 'KATİL!' : CHARS[id].name;
+          nmTag.textContent = isKiller ? (c.liarMode ? 'YALANCI!' : 'KATİL!') : c.chars[id].name;
           nmTag.classList.toggle('killer-stamp', isKiller);
         }
       });
 
-      document.getElementById('tab-hazine').classList.toggle('hl', state.solved || state.selected === 'deniz');
+      const winTab = document.getElementById(`tab-${c.winRoom}`);
+      if (winTab) winTab.classList.toggle('hl', state.solved || state.selected === c.lockedChar);
 
       for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          const key = `${r},${c}`;
+        for (let col = 0; col < 4; col++) {
+          const key = `${r},${col}`;
           const tile = tileEls[key];
           const hasToken = Boolean(state.placed[key]);
           const hasManualX = !hasToken && state.manualCrosses.has(key);
           const hasAutoX = !hasToken && !hasManualX && autoCross.has(key);
-
           tile.classList.toggle('has-token', hasToken);
           tile.classList.toggle('has-manual-x', hasManualX);
           tile.classList.toggle('has-auto-x', hasAutoX);
           tile.classList.toggle('conflict', conflicts.has(key));
           tile.classList.toggle('hint-glow', state.hintTile === key && !state.solved);
-          tile.classList.toggle('win-room', state.solved && ROOM_MAP[key] === 'hazine');
-
+          tile.classList.toggle('win-room', state.solved && c.rooms[key] === c.winRoom);
           if (propEls[key]) {
             propEls[key].classList.toggle('under', hasToken);
             propEls[key].classList.toggle('crossed', !hasToken && (hasManualX || hasAutoX));
           }
-
-          // Update notes cleanly
           const nw = noteEls[key];
           const noteSet = (!hasToken && !hasManualX && state.notes[key]) ? state.notes[key] : null;
           const wanted = noteSet ? [...noteSet].sort().join('') : '';
@@ -1169,35 +908,43 @@
             nw.innerHTML = '';
             if (noteSet) {
               [...noteSet].sort().forEach(chInit => {
-                const sp = document.createElement('span');
-                sp.className = 'note-chip';
-                const meta = Object.values(CHARS).find(x => x.initial === chInit);
+                const sp = document.createElement('span'); sp.className = 'note-chip';
+                const meta = Object.values(c.chars).find(x => x.initial === chInit);
                 sp.style.background = meta ? meta.ring : '#334155';
-                sp.textContent = chInit;
-                nw.appendChild(sp);
+                sp.textContent = chInit; nw.appendChild(sp);
               });
             }
           }
         }
       }
 
-      // Roster states in place
-      ROSTER_ORDER.forEach(id => {
-        const ch = CHARS[id];
+      c.rosterOrder.forEach(id => {
+        const ch = c.chars[id];
         const card = cardEls[id];
         card.classList.toggle('active', state.selected === id);
         card.classList.toggle('placed', !ch.locked && Boolean(findCharTile(id)));
+        const isFlagged = c.liarMode && state.flaggedLiar === id;
+        card.classList.toggle('flagged', isFlagged);
+        const cp = card.querySelector('.card-pill');
+        if (ch.locked) { cp.style.display = 'inline-block'; cp.textContent = 'MAKTUL'; cp.className = 'card-pill'; }
+        else if (isFlagged) { cp.style.display = 'inline-block'; cp.textContent = 'YALANCI'; cp.className = 'card-pill lie'; }
+        else { cp.style.display = 'none'; }
       });
 
-      // Clue card
-      const ch = CHARS[state.selected];
+      const ch = c.chars[state.selected];
       clueWho.textContent = ch.full;
       clueRole.textContent = ` · ${ch.role}`;
       clueBadge.textContent = ch.badge;
       clueBadge.className = 'clue-badge' + (ch.locked ? ' v' : '');
       clueQuote.innerHTML = ch.quote;
 
-      const placedSuspects = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
+      const showLieBtn = c.liarMode && !ch.locked && !state.solved;
+      lieBtn.classList.toggle('show', showLieBtn);
+      const selFlagged = c.liarMode && state.flaggedLiar === state.selected;
+      lieBtn.classList.toggle('flagged', selFlagged);
+      lieBtn.textContent = selFlagged ? '⚑ Yalancı İşaretli' : '⚑ Yalan?';
+
+      const placedSuspects = c.suspectOrder.filter(id => findCharTile(id)).length;
       checkBtn.textContent = `✓ Kontrol Et (${placedSuspects}/3)`;
       checkBtn.classList.toggle('ready', placedSuspects === 3 && !state.solved);
       hintCount.textContent = String(state.hintsLeft);
@@ -1205,185 +952,183 @@
       autoXBtn.textContent = state.autoX ? 'Oto-× Açık' : 'Oto-× Kapalı';
       autoXBtn.classList.toggle('off', !state.autoX);
       autoXBtn.setAttribute('aria-pressed', String(state.autoX));
+
+      document.getElementById('done0').textContent = solvedSet.has('tac_vitrini') ? '✓' : '';
+      document.getElementById('done1').textContent = solvedSet.has('kar_oteli_yalanci') ? '✓' : '';
     }
 
     function setTool(tool) {
       state.tool = tool;
-      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => {
-        b.classList.toggle('active', b.dataset.tool === tool);
-      });
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
     }
 
     function handleTileClick(key) {
       if (state.solved) return;
+      const c = curCase();
       startTimer();
       showFeedback('');
       const occupant = state.placed[key];
 
       if (state.tool === 'cross') {
         if (occupant) { showFeedback('Bu karede karakter var. Önce kaldır.', true); return; }
-        if (state.manualCrosses.has(key)) state.manualCrosses.delete(key);
-        else state.manualCrosses.add(key);
-        syncUI();
-        return;
+        if (state.manualCrosses.has(key)) state.manualCrosses.delete(key); else state.manualCrosses.add(key);
+        sfx.cross(); syncUI(); return;
       }
-
       if (state.tool === 'note') {
-        if (occupant || CHARS[state.selected].locked) return;
+        if (occupant || c.chars[state.selected].locked) return;
         state.manualCrosses.delete(key);
         if (!state.notes[key]) state.notes[key] = new Set();
-        const chInit = CHARS[state.selected].initial;
-        if (state.notes[key].has(chInit)) state.notes[key].delete(chInit);
-        else state.notes[key].add(chInit);
-        syncUI();
-        return;
+        const chInit = c.chars[state.selected].initial;
+        if (state.notes[key].has(chInit)) state.notes[key].delete(chInit); else state.notes[key].add(chInit);
+        sfx.cross(); syncUI(); return;
       }
-
       if (state.tool === 'erase') {
-        if (occupant && CHARS[occupant].locked) { showFeedback('Maktul Deniz sabit, kaldırılamaz.', true); return; }
-        delete state.placed[key];
-        state.manualCrosses.delete(key);
-        delete state.notes[key];
-        syncUI();
-        return;
+        if (occupant && c.chars[occupant].locked) { showFeedback('Maktul sabit, kaldırılamaz.', true); return; }
+        delete state.placed[key]; state.manualCrosses.delete(key); delete state.notes[key];
+        sfx.tap(); syncUI(); return;
       }
 
-      // Place mode
-      if (occupant && CHARS[occupant].locked) {
-        state.selected = 'deniz';
-        syncUI();
-        return;
-      }
-
-      const activeChar = CHARS[state.selected];
+      if (occupant && c.chars[occupant].locked) { state.selected = occupant; sfx.tap(); syncUI(); return; }
+      const activeChar = c.chars[state.selected];
       if (activeChar.locked) {
-        const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id)) || 'elif';
+        const nextFree = c.suspectOrder.find(id => !findCharTile(id)) || c.defaultSelected;
         state.selected = nextFree;
-        showFeedback(`${CHARS[nextFree].name} seçildi. İfadesine göre kareye dokun!`, true);
-        syncUI();
-        return;
+        showFeedback(`${c.chars[nextFree].name} seçildi. İfadesine göre kareye dokun!`, true);
+        sfx.tap(); syncUI(); return;
       }
-
-      // Picking up same character
-      if (occupant === state.selected) {
-        delete state.placed[key];
-        syncUI();
-        return;
-      }
+      if (occupant === state.selected) { delete state.placed[key]; sfx.tap(); syncUI(); return; }
 
       const oldPos = findCharTile(state.selected);
       if (oldPos) delete state.placed[oldPos];
-      if (occupant && !CHARS[occupant].locked) delete state.placed[key];
+      if (occupant && !c.chars[occupant].locked) delete state.placed[key];
 
-      state.manualCrosses.delete(key);
-      delete state.notes[key];
+      state.manualCrosses.delete(key); delete state.notes[key];
       const placedId = state.selected;
       state.placed[key] = placedId;
       if (state.hintTile === key) state.hintTile = null;
 
-      const conflicts = getConflicts();
-      if (conflicts.has(key)) {
+      if (getConflicts().has(key)) {
+        sfx.err();
         showFeedback('Dikkat! Aynı satır veya sütunda iki kişi olamaz.');
       } else {
-        const nextFree = SUSPECT_ORDER.find(id => !findCharTile(id));
+        sfx.place();
+        const nextFree = c.suspectOrder.find(id => !findCharTile(id));
         if (nextFree) state.selected = nextFree;
       }
-
       syncUI(placedId);
     }
 
     function useHint() {
       if (state.solved || state.hintsLeft <= 0) return;
+      const c = curCase();
       startTimer();
       state.hintsLeft--;
-      const targetId = SUSPECT_ORDER.find(id => findCharTile(id) !== CHARS[id].answer);
+      track('oyna_hint', { left: state.hintsLeft });
+      const targetId = c.suspectOrder.find(id => findCharTile(id) !== c.chars[id].answer);
       if (targetId) {
         state.selected = targetId;
-        state.hintTile = CHARS[targetId].answer;
+        state.hintTile = c.chars[targetId].answer;
         setTool('place');
-        showFeedback(`İpucu: ${CHARS[targetId].name} için altın çerçeveli kareye dokun!`, true);
-        syncUI();
+        showFeedback(
+          c.liarMode && targetId === c.liarId
+            ? 'İpucu: Balkon dolu! Kerem’i ⚑ Yalan? ile işaretle ve altın kareye koy.'
+            : `İpucu: ${c.chars[targetId].name} için altın çerçeveli kareye dokun!`,
+          true,
+        );
+        sfx.flag(); syncUI();
       }
     }
 
     function checkSolution() {
       if (state.solved) return;
-      const placedCount = SUSPECT_ORDER.filter(id => findCharTile(id)).length;
-      if (placedCount < 3) {
-        showFeedback(`Önce 3 şüphelinin tamamını yerleştir (${placedCount}/3).`, true);
-        return;
+      const c = curCase();
+      const placedCount = c.suspectOrder.filter(id => findCharTile(id)).length;
+      if (placedCount < 3) { sfx.err(); showFeedback(`Önce 3 şüphelinin tamamını yerleştir (${placedCount}/3).`, true); return; }
+      if (getConflicts().size > 0) {
+        sfx.err(); shake(); showFeedback('Aynı satır veya sütunda iki kişi var! Kırmızı karelere bak.'); return;
       }
-      const conflicts = getConflicts();
-      if (conflicts.size > 0) {
-        boardFrame.classList.remove('shake');
-        void boardFrame.offsetWidth;
-        boardFrame.classList.add('shake');
-        showFeedback('Aynı satır veya sütunda iki kişi var! Kırmızı karelere bak.');
-        return;
-      }
-      const wrong = SUSPECT_ORDER.find(id => findCharTile(id) !== CHARS[id].answer);
+      const wrong = c.suspectOrder.find(id => findCharTile(id) !== c.chars[id].answer);
       if (wrong) {
-        boardFrame.classList.remove('shake');
-        void boardFrame.offsetWidth;
-        boardFrame.classList.add('shake');
-        state.selected = wrong;
-        if (wrong === 'elif') showFeedback('Elif’in ifadesine bak: Kırmızı koltukta oturuyordu!');
-        else if (wrong === 'selda') showFeedback('Selda’nın ifadesine bak: Kırmızı kilimin üzerindeydi!');
-        else showFeedback('Kerem’in ifadesine bak: Paravanın batısı ve taş çeşmenin kuzeyi!');
-        syncUI();
-        return;
+        sfx.err(); shake(); state.selected = wrong; showFeedback(c.chars[wrong].wrongMsg); syncUI(); return;
+      }
+      if (c.liarMode && state.flaggedLiar !== c.liarId) {
+        sfx.err(); shake(); state.selected = c.liarId;
+        showFeedback('Kroki doğru! Şimdi hangi şüphelinin yalan söylediğini ⚑ Yalan? ile işaretle.');
+        syncUI(); return;
       }
 
       stopTimer();
       state.solved = true;
       state.hintTile = null;
+      solvedSet.add(c.id);
       const sec = Math.max(2, state.elapsedSec || 1);
+      sfx.win();
+      track('oyna_solved', { sec });
+
       showFeedback('');
       clueBox.style.display = 'none';
       checkBtn.style.display = 'none';
-      document.getElementById('winTitle').textContent = `${sec} saniyede yakalandı: Katil Kerem!`;
+      document.getElementById('rankPill').textContent = c.liarMode ? 'BAŞDEDEKTİF · YALANCI YAKALANDI' : 'DEDEKTİF · VAKA ÇÖZÜLDÜ';
+      document.getElementById('winTitle').textContent = c.liarMode
+        ? `${sec} saniyede yakalandı: Yalancı Kerem!`
+        : `${sec} saniyede yakalandı: Katil Kerem!`;
+      document.getElementById('winSub').textContent = c.winSub;
+
+      if (activeCaseIdx === 0) {
+        nextCaseBtn.style.display = 'block';
+        nextCaseBtn.textContent = 'Sıradaki Vaka: 1 Yalancı Tanık →';
+      } else {
+        nextCaseBtn.style.display = 'none';
+      }
+
+      const waMsg = c.liarMode
+        ? `Açık Dosya'nın Yalancı Tanık vakasını ${sec} saniyede çözdüm! Bakalım yalancıyı sen bulabilecek misin? https://svgcreativestudio.com/acikdosya/oyna/?src=web_share`
+        : `Açık Dosya 4×4 Polisiye Sudoku mini vakasında katili ${sec} saniyede yakaladım! Sen daha hızlı bulabilir misin? https://svgcreativestudio.com/acikdosya/oyna/?src=web_share`;
+      document.getElementById('waBtn').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
       winCard.classList.add('show');
       syncUI();
       winCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function resetGame() {
+    function shake() { boardFrame.classList.remove('shake'); void boardFrame.offsetWidth; boardFrame.classList.add('shake'); }
+
+    function loadCase(idx) {
       stopTimer();
-      state = freshState();
+      activeCaseIdx = idx;
+      state = freshState(idx);
       timerTxt.textContent = '00:00';
       clueBox.style.display = 'flex';
       checkBtn.style.display = 'flex';
       winCard.classList.remove('show');
       showFeedback('');
       setTool('place');
+      buildCaseDOM();
       syncUI();
+      if (idx === 1) track('oyna_case2_start');
     }
 
-    document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
-      btn.addEventListener('click', () => setTool(btn.dataset.tool));
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => btn.addEventListener('click', () => { sfx.tap(); setTool(btn.dataset.tool); }));
+    document.querySelectorAll('.case-tab').forEach(btn => btn.addEventListener('click', () => { sfx.tap(); loadCase(Number(btn.dataset.case)); }));
+    autoXBtn.addEventListener('click', () => { sfx.tap(); state.autoX = !state.autoX; syncUI(); });
+    sfxBtn.addEventListener('click', () => { sfxOn = !sfxOn; sfxBtn.textContent = sfxOn ? '🔊' : '🔇'; if (sfxOn) sfx.tap(); });
+    lieBtn.addEventListener('click', () => {
+      if (!curCase().liarMode || state.solved) return;
+      startTimer();
+      state.flaggedLiar = state.flaggedLiar === state.selected ? null : state.selected;
+      sfx.flag();
+      track('oyna_lie_flag', { target: state.selected, on: Boolean(state.flaggedLiar) });
+      syncUI();
     });
-    autoXBtn.addEventListener('click', () => { state.autoX = !state.autoX; syncUI(); });
     hintBtn.addEventListener('click', useHint);
     checkBtn.addEventListener('click', checkSolution);
-    document.getElementById('resetBtn').addEventListener('click', resetGame);
-    document.getElementById('replayBtn').addEventListener('click', resetGame);
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      const sec = Math.max(2, state.elapsedSec || 1);
-      const text = `Açık Dosya 4x4 Polisiye Sudoku mini vakasında katili ${sec} saniyede yakaladım! Sen daha hızlı çözebilir misin?`;
-      const url = 'https://svgcreativestudio.com/acikdosya/oyna/?src=share';
-      if (navigator.share) {
-        try { await navigator.share({ title: 'Açık Dosya Mini Vaka', text, url }); return; } catch {}
-      }
-      try {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        document.getElementById('shareBtn').textContent = 'Bağlantı kopyalandı!';
-      } catch {
-        document.getElementById('shareBtn').textContent = 'Kopyalanamadı';
-      }
-    });
+    document.getElementById('resetBtn').addEventListener('click', () => { sfx.tap(); loadCase(activeCaseIdx); });
+    document.getElementById('replayBtn').addEventListener('click', () => { sfx.tap(); loadCase(activeCaseIdx); });
+    nextCaseBtn.addEventListener('click', () => { sfx.tap(); loadCase(1); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('storeBtn').addEventListener('click', () => track('oyna_store_click'));
+    document.getElementById('waBtn').addEventListener('click', () => track('oyna_whatsapp_share'));
 
-    initDOM();
-    syncUI();
+    loadCase(0);
   </script>
 </body>
 </html>

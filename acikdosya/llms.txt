@@ -15,9 +15,11 @@
 ## Tüm Sayfalar
 - [Ana Sayfa](https://svgcreativestudio.com/acikdosya/)
 - [Akıllı İndirme Linki](https://svgcreativestudio.com/acikdosya/app/)
-- [Kurulumsuz 4 Tıkla Mini Vaka](https://svgcreativestudio.com/acikdosya/oyna/)
+- [Kurulumsuz 4×4 Mini Vaka (2 Dosya: Klasik + Yalancı Tanık)](https://svgcreativestudio.com/acikdosya/oyna/)
 - [Murdoku Benzeri Ücretsiz Türkçe Mobil Oyunlar (2026)](https://svgcreativestudio.com/acikdosya/murdoku-benzeri-oyunlar/)
 - [Murdle Benzeri Türkçe Ücretsiz Mobil Oyun (2026)](https://svgcreativestudio.com/acikdosya/murdle-benzeri-oyunlar/)
+- [2 Kişilik Mobil Oyun (Co-op, iOS & Android)](https://svgcreativestudio.com/acikdosya/2-kisilik-mobil-oyunlar/)
+- [Arkadaşlarla Oynanacak Oyunlar (Tek Telefondan Parti Modu)](https://svgcreativestudio.com/acikdosya/arkadaslarla-oynanacak-oyunlar/)
 - [Sevgiliyle Oynanacak Ücretsiz 2 Kişilik Mobil Oyun](https://svgcreativestudio.com/acikdosya/sevgiliyle-oynanacak-mobil-oyunlar/)
 - [Yılbaşı Gecesi Tek Telefondan Katil Kim Oyunu](https://svgcreativestudio.com/acikdosya/yilbasi-oyun-onerileri/)
 - [Katil Kim & 2 Kişilik Mobil Oyun Rehberi](https://svgcreativestudio.com/acikdosya/katil-kim-oyunu/)

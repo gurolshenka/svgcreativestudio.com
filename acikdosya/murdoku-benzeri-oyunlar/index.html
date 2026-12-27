@@ -101,6 +101,11 @@
     details { background: #FFFDF7; border: 1.5px solid #D8CCB5; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
     summary { font-weight: 800; font-size: 14.5px; cursor: pointer; color: #1B1826; }
     details p { margin: 8px 0 0; font-size: 14px; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0 18px; }
+    .shots figure { background: #FFFDF7; border: 1.5px solid #D8CCB5; border-radius: 16px; padding: 10px; text-align: center; }
+    .shots img { width: 100%; max-width: 210px; height: auto; border-radius: 12px; border: 2px solid #1B1826; display: block; margin: 0 auto; }
+    .shots figcaption { font-size: 12px; color: #5C556B; font-weight: 700; margin-top: 7px; }
+    @media (max-width: 520px) { .shots { grid-template-columns: 1fr; } }
     footer { margin-top: 22px; padding-top: 12px; border-top: 1.5px dashed rgba(27,24,38,0.18); font-size: 12px; color: #6C667D; text-align: center; }
     footer a { color: #310C18; font-weight: 800; text-decoration: none; }
   </style>
@@ -121,6 +126,18 @@
 
     <div class="disclaimer">
       <strong>Bağımsızlık Notu:</strong> <em>Açık Dosya: Polisiye Sudoku</em> bağımsız bir Türkçe mobil oyundur. Bu sayfada anılan <em>Murdoku</em> ve <em>Murdle</em> isimleri kendi hak sahipleri ve yayıncılarına aittir; herhangi bir resmi ortaklık, lisans veya sponsorluk bağı bulunmamaktadır.
+    </div>
+
+    <h2>Gerçek Oyun İçi Ekran Görüntüleri</h2>
+    <div class="shots">
+      <figure>
+        <img src="../media/tac-vitrini-tahta.webp" alt="Açık Dosya Taç Vitrinindeki İz oyun tahtası" width="480" height="1038" loading="lazy" />
+        <figcaption>Taç Vitrinindeki İz · Gerçek eşya ve kroki tahtası</figcaption>
+      </figure>
+      <figure>
+        <img src="../media/kar-oteli-yalanci.webp" alt="Kar Altındaki Otel yalancı şüpheli modu ekranı" width="480" height="1038" loading="lazy" />
+        <figcaption>Kar Altındaki Otel · 1 Yalancı Tanık modu</figcaption>
+      </figure>
     </div>
 
     <h2>Özellik Karşılaştırma Tablosu</h2>
@@ -181,8 +198,8 @@
     </details>
 
     <section class="cta">
-      <h2>Önce Tarayıcıda 4 Tıkla Dene</h2>
-      <p>Kurulum yok. 10 saniyelik mini vakayı çöz, istersen hemen ücretsiz uygulamaya geç.</p>
+      <h2>Önce Tarayıcıda Ücretsiz Dene</h2>
+      <p>Kurulum yok. 2 kısa 4×4 mini vakayı (Klasik + Yalancı Tanık) çöz, istersen hemen ücretsiz uygulamaya geç.</p>
       <div class="btns">
         <a class="btn btn-gold" href="../oyna/?src=seo_murdoku">Mini Vakayı Şimdi Oyna</a>
         <a class="btn btn-ghost" href="../app/?src=seo_murdoku">Uygulamayı Ücretsiz İndir</a>
@@ -190,7 +207,7 @@
     </section>
 
     <footer>
-      Açık Dosya: Polisiye Sudoku · <a href="../">Ana Sayfa</a> · <a href="../katil-kim-oyunu/">Katil Kim Oyunu</a> · <a href="../polisiye-sudoku-nedir/">Nasıl Oynanır?</a> · <a href="/acikdosya/privacy/">Gizlilik</a>
+      Açık Dosya: Polisiye Sudoku · <a href="../">Ana Sayfa</a> · <a href="../2-kisilik-mobil-oyunlar/">2 Kişilik Oyun</a> · <a href="../arkadaslarla-oynanacak-oyunlar/">Arkadaşlarla Oyun</a> · <a href="../katil-kim-oyunu/">Katil Kim Oyunu</a> · <a href="../polisiye-sudoku-nedir/">Nasıl Oynanır?</a> · <a href="/acikdosya/privacy/">Gizlilik</a>
     </footer>
   </article>
 </body>
